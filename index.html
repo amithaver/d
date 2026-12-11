@@ -614,10 +614,188 @@ var SUBJECTS2=[
  ]}
 ]}
 ];
-/* Nowy zestaw: dopisz tablicę SUBJECTS3 jak wyżej (własne id zadań!) i dodaj ją do SETS. */
+
+/* ================= ZESTAW 3: tematy z 10–11 grudnia ================= */
+var ZL=['Dobrze','Źle'];
+var SUBJECTS3=[
+{id:'matematyka',name:'Matematyka',topics:[
+ {id:'c-iloraz',title:'Ułamek jako iloraz',ru:'Дробь как частное (результат деления)',
+  read:'<p>Kreska ułamkowa oznacza <b>dzielenie</b>. Dlatego każdy iloraz można zapisać jako ułamek: 3 : 4 = '+fr(3,4)+'.</p><p class="ru">Дробная черта означает деление. Поэтому любое деление можно записать дробью.</p><p>Liczba, którą dzielimy (dzielna), idzie na górę, do <b>licznika</b>. Liczba, przez którą dzielimy (dzielnik), idzie na dół, do <b>mianownika</b>.</p><p class="ru">Делимое пишем сверху (числитель), делитель снизу (знаменатель).</p><p><b>Przykład 1.</b> 3 pizze dzielimy równo między 4 osoby. Każda osoba dostaje 3 : 4 = '+fr(3,4)+' pizzy.</p><p><b>Przykład 2.</b> Gdy dzielna jest większa, wynik zamieniamy na liczbę mieszaną: 7 : 2 = '+fr(7,2)+' = '+mx(3,1,2)+'.</p><p><b>Przykład 3.</b> Gdy dzieli się bez reszty, wynik to liczba naturalna: 12 : 4 = '+fr(12,4)+' = 3.</p><p class="ru">Если делимое больше, превращаем в смешанное число. Если делится без остатка, получается обычное число.</p>',
+  tasks:[
+   {id:'ci1',pl:'Zapisz iloraz jako ułamek.',ru:'Запиши деление в виде дроби.',items:[
+     {id:'ci1a',q:'2 : 5 =',f:[F(null,2,5)]},{id:'ci1b',q:'1 : 8 =',f:[F(null,1,8)]},{id:'ci1c',q:'4 : 9 =',f:[F(null,4,9)]},
+     {id:'ci1d',q:'7 : 10 =',f:[F(null,7,10)]},{id:'ci1e',q:'3 : 11 =',f:[F(null,3,11)]}]},
+   {id:'ci2',pl:'Zapisz ułamek jako dzielenie.',ru:'Запиши дробь в виде деления.',items:[
+     {id:'ci2a',q:fr(5,6)+' = {0} : {1}',f:[N(5),N(6)]},{id:'ci2b',q:fr(3,7)+' = {0} : {1}',f:[N(3),N(7)]},{id:'ci2c',q:fr(9,4)+' = {0} : {1}',f:[N(9),N(4)]}]},
+   {id:'ci3',pl:'Zapisz wynik jako liczbę mieszaną albo liczbę naturalną.',ru:'Запиши ответ смешанным числом или целым числом. Если дробной части нет, оставь её пустой.',items:[
+     {id:'ci3a',q:'9 : 2 =',f:[F(4,1,2)]},{id:'ci3b',q:'11 : 4 =',f:[F(2,3,4)]},{id:'ci3c',q:'17 : 5 =',f:[F(3,2,5)]},
+     {id:'ci3d',q:'20 : 5 =',f:[F(4,null,null)]},{id:'ci3e',q:'13 : 6 =',f:[F(2,1,6)]},{id:'ci3f',q:'23 : 3 =',f:[F(7,2,3)]}]},
+   {id:'ci4',pl:'Jaka to liczba naturalna?',ru:'Какое это целое число?',items:[
+     {id:'ci4a',q:fr(15,3)+' =',f:[N(5)]},{id:'ci4b',q:fr(24,6)+' =',f:[N(4)]},{id:'ci4c',q:fr(36,9)+' =',f:[N(4)]},{id:'ci4d',q:fr(8,1)+' =',f:[N(8)]}]},
+   {id:'ci5',pl:'Zadania tekstowe.',ru:'Текстовые задачи.',items:[
+     {id:'ci5a',q:'3 czekolady podzielono równo między 5 dzieci. Jaką część czekolady dostało każde dziecko?',ru:'3 шоколадки разделили поровну между 5 детьми. Какую часть шоколадки получил каждый ребёнок?',f:[F(null,3,5,{suf:'czekolady'})]},
+     {id:'ci5b',q:'7 litrów soku rozlano równo do 4 dzbanków. Ile litrów soku jest w każdym dzbanku?',ru:'7 литров сока разлили поровну в 4 кувшина. Сколько литров сока в каждом кувшине?',f:[F(1,3,4,{suf:'litra'})]},
+     {id:'ci5c',q:'5 metrów wstążki pocięto na 8 równych części. Jaką długość ma jedna część?',ru:'5 метров ленты разрезали на 8 равных частей. Какой длины одна часть?',f:[F(null,5,8,{suf:'metra'})]},
+     {id:'ci5d',q:'Mama podzieliła 9 naleśników równo między 2 dzieci. Ile naleśników dostało każde dziecko?',ru:'Мама разделила 9 блинов поровну между 2 детьми. Сколько блинов получил каждый ребёнок?',f:[F(4,1,2,{suf:'naleśnika'})]}]},
+   {id:'ci6',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'ci6a',q:'4 : 7 = '+fr(7,4),f:[PF(false)]},{id:'ci6b',q:'6 : 1 = 6',f:[PF(true)]},
+     {id:'ci6c',q:'10 : 3 = '+mx(3,1,3),f:[PF(true)]},{id:'ci6d',q:fr(2,9)+' to to samo co 9 : 2',f:[PF(false)]}]}
+ ]}
+]},
+{id:'polski',name:'Polski',topics:[
+ {id:'c-losy',title:'Losy Janka Muzykanta',ru:'Судьба Янко-музыканта',
+  read:'<p>Janko był słabym, chorowitym chłopcem. Miał około dziesięciu lat. Mieszkał na wsi z matką, biedną komornicą. Wszędzie słyszał muzykę: w lesie, w polu, w szumie wiatru. Dlatego ludzie nazwali go Janko Muzykant.</p><p class="ru">Янко был слабым, болезненным мальчиком лет десяти. Жил в деревне с матерью, бедной батрачкой. Он везде слышал музыку: в лесу, в поле, в шуме ветра. Поэтому люди прозвали его Янко-музыкант.</p><p>Najbardziej marzył o skrzypcach. Sam zrobił sobie skrzypki z gonta i końskiego włosia, ale grały cicho. Prawdziwe skrzypce miał lokaj we dworze. Wisiały na ścianie w kredensie.</p><p class="ru">Больше всего он мечтал о скрипке. Сам сделал себе скрипочку из дранки и конского волоса, но она играла тихо. Настоящая скрипка была у лакея в усадьбе и висела на стене в буфетной.</p><p>Pewnej nocy Janko zakradł się do kredensu, bo chciał chociaż dotknąć skrzypiec. Złapał go stróż. Uznano go za złodzieja i ukarano chłostą. Kara była za ciężka dla słabego dziecka. Janko zachorował i po trzech dniach umarł.</p><p class="ru">Однажды ночью Янко пробрался в буфетную, чтобы хотя бы дотронуться до скрипки. Его поймал сторож. Мальчика сочли вором и наказали розгами. Наказание было слишком тяжёлым для слабого ребёнка. Янко заболел и через три дня умер.</p><p>Przed śmiercią zapytał matkę, czy Pan Bóg da mu w niebie prawdziwe skrzypki.</p><p class="ru">Перед смертью он спросил мать, даст ли ему Бог на небе настоящую скрипку.</p>',
+  tasks:[
+   {id:'cj1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'cj1a',q:'Kim była matka Janka?',f:[C(['bogatą panią ze dworu','biedną komornicą','nauczycielką'],1)]},
+     {id:'cj1b',q:'Ile lat miał Janko?',f:[C(['około dziesięciu','około pięciu','około osiemnastu'],0)]},
+     {id:'cj1c',q:'Dlaczego ludzie nazywali go Muzykantem?',f:[C(['bo grał w orkiestrze','bo jego ojciec był muzykiem','bo wszędzie słyszał muzykę i kochał granie'],2)]},
+     {id:'cj1d',q:'Z czego Janko zrobił sobie skrzypki?',f:[C(['z gonta i końskiego włosia','z żelaza','z papieru'],0)]},
+     {id:'cj1e',q:'Gdzie wisiały prawdziwe skrzypce?',f:[C(['w kościele','we dworze, w kredensie','w szkole'],1)]}]},
+   {id:'cj2',pl:'Co było najpierw? Ustaw wydarzenia od 1 do 5.',ru:'Что было раньше? Расставь события от 1 до 5.',items:(function(){var o=['1','2','3','4','5'];return [
+     {id:'cj2a',q:'Janko zakrada się nocą do kredensu.',f:[S(o,1)]},
+     {id:'cj2b',q:'Janko robi sobie skrzypki z gonta.',f:[S(o,0)]},
+     {id:'cj2c',q:'Janko umiera.',f:[S(o,4)]},
+     {id:'cj2d',q:'Janko zostaje ukarany chłostą.',f:[S(o,3)]},
+     {id:'cj2e',q:'Stróż łapie Janka.',f:[S(o,2)]}];})()},
+   {id:'cj3',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'cj3a',q:'Janko był silnym i zdrowym chłopcem.',f:[PF(false)]},
+     {id:'cj3b',q:'Janko chciał ukraść skrzypce i je sprzedać.',f:[PF(false)]},
+     {id:'cj3c',q:'Kara była za ciężka dla słabego dziecka.',f:[PF(true)]},
+     {id:'cj3d',q:'Po chłoście Janko zachorował i umarł.',f:[PF(true)]}]},
+   {id:'cj4',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'cj4a',q:'Janko mieszkał na {0}.',f:[H(['wsi'],'wsi')]},
+     {id:'cj4b',q:'Prawdziwe skrzypce należały do {0}.',f:[H(['lokaj'],'lokaja')]},
+     {id:'cj4c',q:'Janka złapał {0}.',f:[H(['stroz'],'stróż')]}]},
+   {id:'cj5',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('cj5a','Opowiedz w 3 lub 4 zdaniach, co spotkało Janka.','Расскажи в 3–4 предложениях, что случилось с Янко.','Janko był biednym chłopcem ze wsi, który kochał muzykę. Marzył o skrzypcach i w nocy zakradł się do dworu, żeby ich dotknąć. Złapano go i ukarano chłostą. Janko zachorował i umarł.')]}
+ ]},
+ {id:'c-skrz',title:'Rola skrzypiec w utworze H. Sienkiewicza',ru:'Роль скрипки в новелле Сенкевича',
+  read:'<p>Skrzypce są w noweli <b>symbolem</b>. Oznaczają talent Janka i jego największe marzenie. Dla Janka były najdroższą rzeczą na świecie.</p><p class="ru">Скрипка в новелле это символ. Она означает талант Янко и его главную мечту. Для него это была самая дорогая вещь на свете.</p><p>Skrzypce były też przyczyną jego nieszczęścia. Z ich powodu Janko został ukarany i umarł.</p><p class="ru">Скрипка стала и причиной его несчастья: из-за неё Янко наказали, и он умер.</p><p>Autor pokazuje <b>krzywdę</b> zdolnego, biednego dziecka. Nikt nie zauważył talentu Janka i nikt mu nie pomógł. Państwo ze dworu zachwycali się artystami za granicą, a nie widzieli talentu obok siebie.</p><p class="ru">Автор показывает несправедливость к способному бедному ребёнку. Никто не заметил талант Янко и не помог ему. Господа из усадьбы восхищались артистами за границей, а таланта рядом с собой не видели.</p><p>Słowa: symbol (символ), talent (талант), marzenie (мечта), krzywda (несправедливость, обида).</p>',
+  tasks:[
+   {id:'cr1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'cr1a',q:'Czym były skrzypce dla Janka?',f:[C(['największym marzeniem','zwykłą zabawką','sposobem na zarabianie'],0)]},
+     {id:'cr1b',q:'Co symbolizują skrzypce w noweli?',f:[C(['bogactwo dworu','talent i marzenie Janka','pracę na wsi'],1)]},
+     {id:'cr1c',q:'Dlaczego Janko wszedł do kredensu?',f:[C(['chciał coś zjeść','chciał się schować','chciał dotknąć skrzypiec'],2)]},
+     {id:'cr1d',q:'Co chciał pokazać autor?',f:[C(['że zdolne, biedne dziecko nie dostało pomocy','że nie wolno grać na skrzypcach','że życie na wsi jest łatwe'],0)]},
+     {id:'cr1e',q:'Czym zachwycali się państwo ze dworu?',f:[C(['talentem Janka','artystami za granicą','wiejską muzyką'],1)]}]},
+   {id:'cr2',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'cr2a',q:'Skrzypce przyniosły Jankowi szczęście i sławę.',f:[PF(false)]},
+     {id:'cr2b',q:'Skrzypce były przyczyną nieszczęścia Janka.',f:[PF(true)]},
+     {id:'cr2c',q:'Ktoś we wsi pomógł Jankowi uczyć się muzyki.',f:[PF(false)]},
+     {id:'cr2d',q:'Janko miał talent muzyczny.',f:[PF(true)]}]},
+   {id:'cr3',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'cr3a',q:'Rzecz, która oznacza coś więcej, to {0}.',f:[H(['symbol'],'symbol')]},
+     {id:'cr3b',q:'Wrodzona zdolność, na przykład do muzyki, to {0}.',f:[H(['talent'],'talent')]}]},
+   {id:'cr4',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('cr4a','Napisz 2 lub 3 zdania: jak dorośli mogli pomóc Jankowi?','Напиши 2–3 предложения: как взрослые могли помочь Янко?','Dorośli mogli zauważyć jego talent. Mogli dać mu prawdziwe skrzypce i posłać go do nauczyciela muzyki.')]}
+ ]}
+]},
+{id:'angielski',name:'Angielski',topics:[
+ {id:'c-compar',title:'Stopień wyższy przymiotników',ru:'Сравнительная степень (comparative)',
+  read:'<p>Stopnia wyższego używamy, kiedy porównujemy dwie rzeczy. Po przymiotniku stawiamy <b>than</b> (niż): Tom is taller than Ben.</p><p class="ru">Сравнительную степень используем, когда сравниваем две вещи. После прилагательного ставим than (чем).</p><div class="scroll"><table><tr><th>Zasada</th><th>Правило</th><th>Przykład</th></tr><tr><td>krótki przymiotnik: + er</td><td>короткое слово</td><td>old → older</td></tr><tr><td>kończy się na -e: + r</td><td>заканчивается на -e</td><td>large → larger</td></tr><tr><td>krótka samogłoska + spółgłoska: podwajamy</td><td>удваиваем последнюю букву</td><td>thin → thinner</td></tr><tr><td>kończy się na -y: y → ier</td><td>заканчивается на -y</td><td>funny → funnier</td></tr><tr><td>długi przymiotnik: more</td><td>длинное слово</td><td>beautiful → more beautiful</td></tr><tr><td>nieregularne</td><td>исключения</td><td>good → better, bad → worse</td></tr></table></div>',
+  tasks:[
+   {id:'ca1',pl:'Wpisz stopień wyższy.',ru:'Впиши сравнительную степень.',items:[
+     {id:'ca1a',q:'old',f:[T('older')]},{id:'ca1b',q:'large',f:[T('larger')]},{id:'ca1c',q:'thin',f:[T('thinner')]},{id:'ca1d',q:'funny',f:[T('funnier')]},
+     {id:'ca1e',q:'beautiful',f:[T('more beautiful',{wide:1})]},{id:'ca1f',q:'bad',f:[T('worse')]},{id:'ca1g',q:'long',f:[T('longer')]},{id:'ca1h',q:'busy',f:[T('busier')]}]},
+   {id:'ca2',pl:'Która forma jest dobra?',ru:'Какая форма правильная?',items:[
+     {id:'ca2a',q:'hot',f:[C(['hoter','hotter','more hot'],1)]},{id:'ca2b',q:'easy',f:[C(['easier','easyer','more easy'],0)]},
+     {id:'ca2c',q:'difficult',f:[C(['difficulter','more difficult','difficultier'],1)]},{id:'ca2d',q:'good',f:[C(['gooder','more good','better'],2)]},
+     {id:'ca2e',q:'nice',f:[C(['nicer','niceer','more nice'],0)]}]},
+   {id:'ca3',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'ca3a',q:'My brother is {0} than me. <i>(young)</i>',f:[T('younger')]},
+     {id:'ca3b',q:'This book is {0} than that one. <i>(interesting)</i>',f:[T('more interesting',{wide:1})]},
+     {id:'ca3c',q:'Today is {0} than yesterday. <i>(cold)</i>',f:[T('colder')]},
+     {id:'ca3d',q:'A car is {0} than a bike. <i>(fast)</i>',f:[T('faster')]},
+     {id:'ca3e',q:'Maths is {0} than art. <i>(difficult)</i>',f:[T('more difficult',{wide:1})]},
+     {id:'ca3f',q:'My dog is {0} than your dog. <i>(big)</i>',f:[T('bigger')]}]},
+   {id:'ca4',pl:'Ułóż zdanie z podanych wyrazów.',ru:'Составь предложение из данных слов.',items:[
+     {id:'ca4a',q:'bigger / a mouse / is / than / an elephant',f:[T(['an elephant is bigger than a mouse'],{wide:1})]},
+     {id:'ca4b',q:'than / is / summer / colder / winter',f:[T(['winter is colder than summer'],{wide:1})]},
+     {id:'ca4c',q:'Tom / taller / Anna / is / than',f:[T(['tom is taller than anna','anna is taller than tom'],{wide:1})]}]},
+   {id:'ca5',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('ca5a','Porównaj siebie z kolegą. Napisz dwa zdania ze słowem „than”.','Сравни себя с другом. Напиши два предложения со словом than.','I am taller than Kuba. Kuba is faster than me.')]}
+ ]}
+]},
+{id:'biologia',name:'Biologia',topics:[
+ {id:'c-samo',title:'Samożywność',ru:'Автотрофность: как растения сами делают себе пищу',
+  read:'<p>Organizmy <b>samożywne</b> same wytwarzają pokarm. Należą do nich rośliny, glony i niektóre bakterie. Zwierzęta i grzyby są <b>cudzożywne</b>: jedzą gotowy pokarm.</p><p class="ru">Автотрофные организмы сами производят пищу: это растения, водоросли и некоторые бактерии. Животные и грибы гетеротрофные: они едят готовую пищу.</p><p>Rośliny wytwarzają pokarm w procesie <b>fotosyntezy</b>. Zachodzi ona w chloroplastach. Jest tam zielony barwnik, <b>chlorofil</b>, który pochłania światło.</p><p class="ru">Растения производят пищу в процессе фотосинтеза. Он идёт в хлоропластах. Там есть зелёный пигмент хлорофилл, который поглощает свет.</p><p><b>Do fotosyntezy potrzeba:</b> wody (z gleby, przez korzenie), dwutlenku węgla (z powietrza, przez liście) i światła.<br><b>Powstaje:</b> cukier (pokarm rośliny) i tlen.</p><p class="ru">Для фотосинтеза нужны: вода (из почвы, через корни), углекислый газ (из воздуха, через листья) и свет. Получается сахар (пища растения) и кислород.</p><pre>dwutlenek węgla + woda  →  cukier + tlen\n        (światło, chlorofil)</pre>',
+  tasks:[
+   {id:'cb1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'cb1a',q:'Organizm samożywny',f:[C(['sam wytwarza pokarm','zjada inne organizmy','nie potrzebuje pokarmu'],0)]},
+     {id:'cb1b',q:'Jak nazywa się proces, w którym roślina wytwarza pokarm?',f:[C(['oddychanie','fotosynteza','trawienie'],1)]},
+     {id:'cb1c',q:'Zielony barwnik w liściach to',f:[C(['chlorofil','cukier','tlen'],0)]},
+     {id:'cb1d',q:'Skąd roślina bierze wodę?',f:[C(['z powietrza','z gleby, przez korzenie','ze światła'],1)]},
+     {id:'cb1e',q:'Jaki gaz roślina pobiera do fotosyntezy?',f:[C(['tlen','azot','dwutlenek węgla'],2)]},
+     {id:'cb1f',q:'Jaki gaz powstaje podczas fotosyntezy?',f:[C(['tlen','dwutlenek węgla','para wodna'],0)]}]},
+   {id:'cb2',pl:'Zaznacz organizmy samożywne.',ru:'Отметь автотрофные организмы.',items:[
+     {id:'cb2a',kind:'multi',opts:['dąb','pies','trawa','grzyb','glon','człowiek'],ans:[0,2,4]}]},
+   {id:'cb3',pl:'Uzupełnij.',ru:'Допиши.',items:[
+     {id:'cb3a',q:'dwutlenek węgla + {0} → cukier + {1}',f:[H(['wod'],'woda'),T(['tlen'])]},
+     {id:'cb3b',q:'Fotosynteza zachodzi w {0}.',f:[H(['chloroplast'],'chloroplastach',{wide:1})]},
+     {id:'cb3c',q:'Organizmy, które jedzą gotowy pokarm, są {0}.',f:[H(['cudzozywn'],'cudzożywne',{wide:1})]}]},
+   {id:'cb4',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'cb4a',q:'Zwierzęta są samożywne.',f:[PF(false)]},
+     {id:'cb4b',q:'Do fotosyntezy potrzebne jest światło.',f:[PF(true)]},
+     {id:'cb4c',q:'Rośliny wytwarzają tlen.',f:[PF(true)]},
+     {id:'cb4d',q:'Grzyby przeprowadzają fotosyntezę.',f:[PF(false)]}]},
+   {id:'cb5',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('cb5a','Narysuj roślinę. Zaznacz strzałkami, co pobiera, a co oddaje podczas fotosyntezy.','Нарисуй растение. Стрелками покажи, что оно берёт и что отдаёт при фотосинтезе.','Pobiera: wodę (korzenie), dwutlenek węgla (liście) i światło. Oddaje: tlen. Wytwarza cukier.')]}
+ ]}
+]},
+{id:'inne',name:'Zdrowie, informatyka, bezpieczeństwo, WF',short:'Inne',topics:[
+ {id:'c-kal',title:'Edukacja zdrowotna: liczymy kalorie',ru:'Здоровье: считаем калории',
+  read:'<p><b>Kaloria</b> to jednostka energii, którą daje nam jedzenie. Na opakowaniach zapisuje się ją jako <b>kcal</b>. Energii potrzebujemy do ruchu, nauki i wzrostu.</p><p class="ru">Калория это единица энергии, которую даёт еда. На упаковках пишут kcal. Энергия нужна нам для движения, учёбы и роста.</p><p>Ile kalorii ma produkt, sprawdzisz na <b>etykiecie</b>. Zwykle podaje się wartość dla 100 g.</p><p class="ru">Сколько калорий в продукте, написано на этикетке. Обычно указывают значение на 100 г.</p>',
+  tasks:[
+   {id:'ck1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'ck1a',q:'Kaloria to',f:[C(['jednostka energii z jedzenia','rodzaj witaminy','nazwa potrawy'],0)]},
+     {id:'ck1b',q:'Gdzie sprawdzisz, ile kalorii ma produkt?',f:[C(['na paragonie','na etykiecie','w gazecie'],1)]},
+     {id:'ck1c',q:'Co ma najwięcej kalorii w 100 g?',f:[C(['ogórek','jabłko','czekolada'],2)]}]},
+   {id:'ck2',pl:'Policz.',ru:'Посчитай.',items:[
+     {id:'ck2a',q:'Jabłko ma 80 kcal, bułka 150 kcal, a szklanka mleka 120 kcal. Ile kalorii ma takie śniadanie?',ru:'Яблоко 80 ккал, булка 150 ккал, стакан молока 120 ккал. Сколько калорий в таком завтраке?',f:[N(350,{suf:'kcal'})]},
+     {id:'ck2b',q:'100 g jogurtu ma 60 kcal. Ile kalorii ma kubek jogurtu 200 g?',ru:'В 100 г йогурта 60 ккал. Сколько калорий в стаканчике йогурта 200 г?',f:[N(120,{suf:'kcal'})]},
+     {id:'ck2c',q:'Banan ma 100 kcal. Ile kalorii mają 3 banany?',ru:'В банане 100 ккал. Сколько калорий в 3 бананах?',f:[N(300,{suf:'kcal'})]}]}
+ ]},
+ {id:'c-inf',title:'Informatyka: tworzenie atlasu',ru:'Информатика: создаём атлас в текстовом редакторе',
+  read:'<p>Atlas przyrodniczy to dokument z opisami i zdjęciami roślin lub zwierząt. Tworzymy go w <b>edytorze tekstu</b>, na przykład w programie Word. Każda strona ma tytuł, obraz i krótki opis.</p><p class="ru">Атлас природы это документ с описаниями и фотографиями растений или животных. Его делают в текстовом редакторе, например в Word. На каждой странице заголовок, картинка и короткое описание.</p><p>Przydatne skróty: Ctrl+C kopiuje, Ctrl+V wkleja, Ctrl+S zapisuje, Ctrl+Z cofa.</p>',
+  tasks:[
+   {id:'cn1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'cn1a',q:'Do pisania i ozdabiania tekstu służy',f:[C(['edytor tekstu','kalkulator','odtwarzacz muzyki'],0)]},
+     {id:'cn1b',q:'Skrót Ctrl+S',f:[C(['drukuje dokument','zapisuje dokument','zamyka komputer'],1)]},
+     {id:'cn1c',q:'Skróty Ctrl+C i Ctrl+V to',f:[C(['kopiuj i wklej','zapisz i zamknij','cofnij i powtórz'],0)]},
+     {id:'cn1d',q:'Skrót Ctrl+Z',f:[C(['powiększa tekst','cofa ostatnią zmianę','wstawia obraz'],1)]}]},
+   {id:'cn2',pl:'Zadanie praktyczne.',ru:'Практическое задание.',items:[
+     open_('cn2a','Przygotuj w edytorze tekstu jedną stronę atlasu: tytuł, obraz zwierzęcia lub rośliny i 3 zdania opisu.','Сделай в текстовом редакторе одну страницу атласа: заголовок, картинку животного или растения и 3 предложения описания.','')]}
+ ]},
+ {id:'c-bezp',title:'Bezpieczeństwo',ru:'Беседа о безопасности',
+  read:'<p>Numer alarmowy w całej Europie to <b>112</b>. Dzwonimy tam, gdy komuś grozi niebezpieczeństwo. Mówimy: co się stało, gdzie jesteśmy i jak się nazywamy.</p><p class="ru">Единый номер экстренной помощи в Европе 112. Звоним, когда кому-то грозит опасность. Говорим: что случилось, где мы и как нас зовут.</p><p>Nie rozmawiamy z nieznajomymi i nigdzie z nimi nie idziemy. Przez ulicę przechodzimy na pasach i na zielonym świetle. Po zmroku nosimy odblaski.</p><p class="ru">Не разговариваем с незнакомцами и никуда с ними не идём. Дорогу переходим по переходу и на зелёный свет. В темноте носим отражатели.</p>',
+  tasks:[
+   {id:'cz1',pl:'Odpowiedz.',ru:'Ответь.',items:[
+     {id:'cz1a',q:'Jaki jest numer alarmowy?',f:[N(112)]},
+     {id:'cz1b',q:'Nieznajomy proponuje, że podwiezie cię do domu. Co robisz?',f:[C(['wsiadam do samochodu','odmawiam i idę do dorosłych, których znam','podaję mu swój adres'],1)]},
+     {id:'cz1c',q:'Co mówisz, gdy dzwonisz pod numer alarmowy?',f:[C(['co się stało, gdzie jestem i jak się nazywam','tylko swoje imię','nic, czekam'],0)]}]},
+   {id:'cz2',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'cz2a',q:'Przez ulicę przechodzimy na zielonym świetle.',f:[PF(true)]},
+     {id:'cz2b',q:'Po zmroku warto nosić odblaski.',f:[PF(true)]},
+     {id:'cz2c',q:'W internecie można podawać obcym swój adres.',f:[PF(false)]}]}
+ ]},
+ {id:'c-wf',title:'WF: tenis stołowy i zbijak',ru:'Физкультура: настольный теннис и вышибалы',
+  read:'<p>W <b>zbijaka</b> gra się piłką. Trzeba trafić piłką gracza z drugiej drużyny. Trafiony gracz jest „zbity” i schodzi z boiska. Jeśli złapie piłkę w ręce, zostaje w grze.</p><p class="ru">В вышибалы играют мячом. Нужно попасть мячом в игрока другой команды. Тот, в кого попали, «выбит» и уходит с поля. Если он поймал мяч руками, он остаётся в игре.</p><p>W tenisie stołowym podczas serwisu piłeczka odbija się najpierw na twojej połowie stołu, a potem na połowie przeciwnika.</p><p class="ru">В настольном теннисе при подаче мячик сначала ударяется о твою половину стола, потом о половину соперника.</p>',
+  tasks:[
+   {id:'cw1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'cw1a',q:'Czym gra się w zbijaka?',f:[C(['piłką','rakietką','krążkiem'],0)]},
+     {id:'cw1b',q:'Co robi gracz trafiony piłką w zbijaku?',f:[C(['dostaje punkt','schodzi z boiska','serwuje'],1)]},
+     {id:'cw1c',q:'Gdzie najpierw odbija się piłeczka przy serwisie w tenisie stołowym?',f:[C(['na mojej połowie stołu','na połowie przeciwnika','na siatce'],0)]}]},
+   {id:'cw2',pl:'Zadanie praktyczne.',ru:'Практическое задание.',items:[
+     open_('cw2a','Poćwicz z kimś z rodziny: 20 rzutów i chwytów piłki bez upuszczenia.','Потренируйся с кем-то из семьи: 20 бросков и ловли мяча без падения.','')]}
+ ]}
+]}
+];
+/* Nowy zestaw: dopisz kolejną tablicę jak wyżej (własne id zadań!) i dodaj ją do SETS. */
 var SETS=[
  {id:'z1',name:'Zestaw 1',sub:'7–9 grudnia',ru:'Набор 1',subjects:SUBJECTS},
- {id:'z2',name:'Zestaw 2',sub:'nowe przykłady',ru:'Набор 2: те же темы, новые примеры',subjects:SUBJECTS2}
+ {id:'z2',name:'Zestaw 2',sub:'nowe przykłady',ru:'Набор 2: те же темы, новые примеры',subjects:SUBJECTS2},
+ {id:'z3',name:'Zestaw 3',sub:'10–11 grudnia',ru:'Набор 3: новые темы',subjects:SUBJECTS3}
 ];
 var ALLSUBJ=[];SETS.forEach(function(z){ALLSUBJ=ALLSUBJ.concat(z.subjects);});
 
@@ -765,6 +943,7 @@ function renderTabs(){
   $('sets').innerHTML=SETS.map(function(x){var q=stats(allItems(x.subjects),st);return '<a class="setb" href="#'+x.id+'-'+x.subjects[0].id+'"'+(x.id===z.id?' aria-current="true"':'')+'><b>'+x.name+'</b><span>'+x.sub+'</span>'+pill(q.pct)+'</a>';}).join('');
   $('tabs').innerHTML=z.subjects.map(function(s){var q=stats(allItems([s]),st);return '<a class="tab" href="#'+z.id+'-'+s.id+'"'+(r.tab===s.id?' aria-current="page"':'')+'>'+(s.short||s.name)+' '+pill(q.pct)+'</a>';}).join('')+
     '<a class="tab" href="#wyniki"'+(r.tab==='wyniki'?' aria-current="page"':'')+'>Wyniki</a>';
+  var cur=$('tabs').querySelector('[aria-current]');if(cur)$('tabs').scrollLeft=Math.max(0,cur.offsetLeft-$('tabs').offsetLeft-16);
 }
 var ICON={star:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',bolt:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4 13.5h6L9 22l10-12h-6.5z"/></svg>'};
 function gw(n){var a=n%10,b=n%100;return n===1?'gwiazdka':((a>=2&&a<=4&&(b<12||b>14))?'gwiazdki':'gwiazdek');}
