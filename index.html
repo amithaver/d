@@ -908,7 +908,7 @@ function setSync(ok){
   var sent=0;if(!VIEW)Object.keys(st).forEach(function(id){if(st[id]&&st[id].s&&st[id].u)sent++;});
   var cnt=VIEW?'':' Wysłane odpowiedzi: <b>'+sent+'</b>'+(outbox.length?', czekają na wysłanie: <b>'+outbox.length+'</b>':'')+'. <span class="ru">Отправлено ответов: '+sent+(outbox.length?', ждут отправки: '+outbox.length:'')+'.</span>';
   el.innerHTML=(syncState==='read'?'Nie udało się pobrać wspólnych wyników. Odpowiedzi z tego urządzenia są wysyłane. <span class="ru">Не удалось загрузить общие результаты. Ответы с этого устройства отправляются.</span>':syncState===false?'Brak połączenia. Wyniki zapiszą się, gdy wróci internet. <span class="ru">Нет связи. Результаты сохранятся, когда появится интернет.</span>'
-    :'Wyniki są wspólne: widać je na każdym urządzeniu pod tym adresem.'+(imported?' Przeniesiono ze starej strony: '+imported+'.':'')+' <span class="ru">Результаты общие: их видно на любом устройстве по этой ссылке.</span>')+cnt+' <span class="ver">wersja 6</span>';
+    :'Wyniki są wspólne: widać je na każdym urządzeniu pod tym adresem.'+(imported?' Przeniesiono ze starej strony: '+imported+'.':'')+' <span class="ru">Результаты общие: их видно на любом устройстве по этой ссылке.</span>')+cnt+' <span class="ver">wersja 7</span>';
 }
 function evsFor(id,l,now){
   var t=l.t||now,out=[],k=0;
@@ -995,7 +995,7 @@ function valText(it,v){
     return String(x==null?'':x).trim();
   }).filter(function(x){return x!=='';}).join((it.f.length>1&&it.f[1].pre)?' r ':' · ');
 }
-function wrongList(it,s){var u=[];(s.w||[]).forEach(function(w){var x=valText(it,w);if(x&&u.indexOf(x)<0)u.push(x);});return u;}
+function wrongList(it,s){var u=[];(s.w||[]).forEach(function(w){if(it.kind!=='open'&&evalItem(it,w)==='ok')return;var x=valText(it,w);if(x&&u.indexOf(x)<0)u.push(x);});return u;}
 function wasHTML(it,s){
   if(s.f!=='bad')return '';
   var u=wrongList(it,s);
