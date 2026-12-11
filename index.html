@@ -66,6 +66,7 @@ body.no-ru .ru{display:none}
 .pill{display:inline-block;min-width:2.6em;text-align:center;border-radius:999px;padding:1px 8px;font-size:.8rem;font-weight:700;background:var(--soft);color:var(--ink)}
 .pill.good{background:var(--good-bg);color:var(--good)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
 </style>
+<div id="role"></div>
 <div class="sets" id="sets" aria-label="Zestawy zadań"></div>
 <nav class="tabs" id="tabs" aria-label="Przedmioty"></nav>
 
@@ -148,14 +149,24 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:10px;padding-top:8px
 .tools label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 .ghost{background:none;border:2px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer}
 .ghost:hover{border-color:var(--accent);color:var(--accent)}
+#resetBox{display:none}
+body.rodzic #resetBox{display:inline}
+body.view .actions{display:none}
+.who{background:var(--card);border:2px solid var(--accent);border-radius:18px;padding:20px;margin-top:18px;display:grid;gap:10px}
+.who h2{font:700 1.5rem/1.2 var(--display)}
+.who p{margin:0}
+.whob{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ghost.big{padding:12px 20px;font-weight:700;min-height:50px;border-radius:14px}
+.vb{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:18px}
 </style>
 <main id="main"></main>
 <footer>
   <div class="tools">
     <label><input type="checkbox" id="ruToggle"> Русский перевод</label>
-    <span id="resetBox"><button type="button" class="ghost" id="resetBtn">Zacznij od nowa</button></span>
+    <button type="button" class="ghost" id="roleSwitch">Zmień tryb: Davyd / rodzic</button>
+    <span id="resetBox"><button type="button" class="ghost" id="resetBtn">Wyzeruj wszystkie wyniki</button></span>
   </div>
-  <div>Wyniki zapisują się tylko na tym urządzeniu. <span class="ru">Результаты сохраняются только на этом устройстве.</span></div>
+  <div id="sync">Łączę ze wspólnymi wynikami… <span class="ru">Подключаюсь к общим результатам…</span></div>
 </footer>
 </div>
 
@@ -846,7 +857,20 @@ function stats(items,st){
   items.forEach(function(it){var s=st[it.id];if(!s)return;if(s.f){r.checked++;if(s.f==='ok')r.firstOk++;else r.errors++;}if(s.s==='ok')r.solved++;});
   r.pct=r.checked?Math.round(r.errors/r.checked*100):null;return r;
 }
-if(typeof module!=='undefined')module.exports={SUBJECTS:SUBJECTS,SETS:SETS,ALLSUBJ:ALLSUBJ,evalItem:evalItem,evalField:evalField,fieldAnswer:fieldAnswer,answerText:answerText,allItems:allItems,stats:stats};
+function aggregate(rows){
+  var evs=[],reset=0;
+  rows.forEach(function(p){
+    if(!p||typeof p!=='object')return;
+    if(p.reset){if(+p.reset>reset)reset=+p.reset;return;}
+    if(Array.isArray(p.e))p.e.forEach(function(ev){if(Array.isArray(ev)&&typeof ev[0]==='string'&&(ev[1]==='ok'||ev[1]==='bad'))evs.push({id:ev[0],r:ev[1],v:Array.isArray(ev[2])?ev[2]:[],t:+ev[3]||0});});
+  });
+  evs=evs.filter(function(e){return e.t>reset;});
+  evs.sort(function(a,b){return a.t-b.t;});
+  var agg={},last=0;
+  evs.forEach(function(e){var a=agg[e.id];if(!a)agg[e.id]={f:e.r,s:e.r,n:1,v:e.v,t:e.t};else{a.s=e.r;a.n++;a.v=e.v;a.t=e.t;}if(e.t>last)last=e.t;});
+  return {st:agg,last:last,reset:reset};
+}
+if(typeof module!=='undefined')module.exports={aggregate:aggregate,SUBJECTS:SUBJECTS,SETS:SETS,ALLSUBJ:ALLSUBJ,evalItem:evalItem,evalField:evalField,fieldAnswer:fieldAnswer,answerText:answerText,allItems:allItems,stats:stats};
 </script>
 
 <script>
@@ -854,7 +878,58 @@ if(typeof module!=='undefined')module.exports={SUBJECTS:SUBJECTS,SETS:SETS,ALLSU
 var KEY='powtorka-kl5-2026-12-07-v1';
 var st={},ui={ru:true};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);st=o.st||{};ui=Object.assign(ui,o.ui||{});}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({st:st,ui:ui}));}catch(e){}}
+var VIEW=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({st:VIEW?{}:st,ui:ui}));}catch(e){}}
+/* ----- wspólne wyniki: zapis przez formularz Google, odczyt z arkusza ----- */
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLScSZnwbbWBuYW6K3-TfwdNYRVVoXKKL5RY0Zpcu1yoyrYEmtw/formResponse',ENTRY='entry.1888033971';
+var SHEET='https://docs.google.com/spreadsheets/d/1sXZI-9aFn1D3dTj5EkkoxchanH357l9IzINSO9c8iAI/gviz/tq?gid=1953553239&headers=1&tq=select%20B&tqx=out:json;responseHandler:';
+var OUTKEY=KEY+'-out',outbox=[],sending=false,lastRemote=0,remoteSig='',imported=0;
+try{outbox=JSON.parse(localStorage.getItem(OUTKEY)||'[]');if(!Array.isArray(outbox))outbox=[];}catch(e){outbox=[];}
+function saveOut(){try{localStorage.setItem(OUTKEY,JSON.stringify(outbox));}catch(e){}}
+function queue(p){outbox.push(JSON.stringify(p));saveOut();flush();}
+function flush(){
+  if(sending||!outbox.length)return;sending=true;
+  var body=new URLSearchParams();body.append(ENTRY,outbox[0]);
+  fetch(FORM,{method:'POST',mode:'no-cors',body:body}).then(function(){outbox.shift();saveOut();sending=false;setSync(true);flush();},function(){sending=false;setSync(false);});
+}
+function fmtTime(t){if(!t)return '';var d=new Date(t),z=function(n){return (n<10?'0':'')+n;};return z(d.getDate())+'.'+z(d.getMonth()+1)+', '+z(d.getHours())+':'+z(d.getMinutes());}
+function setSync(ok){
+  var el=document.getElementById('sync');if(!el)return;
+  el.innerHTML=ok?'Wyniki są wspólne: widać je na każdym urządzeniu pod tym adresem.'+(imported?' Przeniesiono ze starej strony: '+imported+'.':'')+' <span class="ru">Результаты общие: их видно на любом устройстве по этой ссылке.</span>'
+    :'Brak połączenia. Wyniki zapiszą się, gdy wróci internet. <span class="ru">Нет связи. Результаты сохранятся, когда появится интернет.</span>';
+}
+function pull(){
+  var name='__gv'+Date.now()+Math.floor(Math.random()*1e4),done=false,sc=document.createElement('script');
+  function fin(d){
+    if(done)return;done=true;window[name]=function(){};if(sc.parentNode)sc.parentNode.removeChild(sc);
+    if(!d||d.status!=='ok'||!d.table){setSync(false);return;}
+    var rows=(d.table.rows||[]).map(function(r){try{return JSON.parse(r.c[0].v);}catch(e){return null;}});
+    onRemote(aggregate(rows));
+  }
+  window[name]=fin;sc.onerror=function(){fin(null);};sc.src=SHEET+name+'&_='+Date.now();document.head.appendChild(sc);setTimeout(function(){fin(null);},12000);
+}
+function onRemote(R){
+  setSync(true);lastRemote=R.last;
+  var sig=JSON.stringify(R.st),same=(sig===remoteSig);remoteSig=sig;
+  if(VIEW){st=R.st;}
+  else{
+    var now=Date.now(),evs=[];
+    Object.keys(st).forEach(function(id){var l=st[id];if(l&&l.s&&R.reset&&(l.t||0)<R.reset)delete st[id];});
+    Object.keys(R.st).forEach(function(id){var r=R.st[id],l=st[id];
+      if(!l||!l.s){st[id]={f:r.f,s:r.s,n:r.n,v:r.v,t:r.t,u:r.t};}
+      else{l.f=r.f;if(r.t>(l.t||0)){l.s=r.s;l.v=r.v;l.t=r.t;}l.n=Math.max(l.n||0,r.n);l.u=l.u||r.t;}
+    });
+    Object.keys(st).forEach(function(id){var l=st[id];if(!l||!l.s||R.st[id]||!ITEM[id])return;
+      if(l.u&&(now-l.u<120000||outbox.length))return;
+      l.t=l.t||now;evs.push([id,l.f||l.s,l.v||[],l.t]);if(l.f&&l.s!==l.f)evs.push([id,l.s,l.v||[],l.t+1]);l.u=now;
+    });
+    for(var i=0;i<evs.length;i+=40)queue({e:evs.slice(i,i+40)});
+  }
+  save();renderRole();
+  var typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#main');
+  if(!(same&&VIEW)&&!(typing&&!VIEW))renderMain();
+  refreshStats();
+}
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var ITEM={},TASK={};
@@ -864,7 +939,7 @@ function route(){
   var h=(location.hash||'').replace('#',''),m=h.match(/^(z\d+)-([a-z]+)$/),set=null,tab=null;
   if(m){set=setById(m[1]);if(set&&set.subjects.some(function(x){return x.id===m[2];}))tab=m[2];}
   if(!set)set=setById(ui.set)||SETS[SETS.length-1];
-  if(h==='wyniki')tab='wyniki';
+  if(h==='wyniki'||(!h&&ui.role==='rodzic'))tab='wyniki';
   if(!tab)tab=set.subjects[0].id;
   return {set:set,tab:tab};
 }
@@ -894,7 +969,7 @@ function itemHTML(it){
     return h+'</div>';
   }
   if(it.kind==='multi'){
-    var sel=(s.v||[])[0]||[];
+    var sel=(s.v||[])[0];if(!Array.isArray(sel))sel=[];
     h+='<div class="q"><span class="seg" role="group">'+it.opts.map(function(o,k){var on=sel.indexOf(k)>=0;return '<button type="button" id="f-'+it.id+'-m'+k+'" class="segb'+(on?' on':'')+'" aria-pressed="'+on+'" data-it="'+it.id+'" data-m="'+k+'"'+(locked?' disabled':'')+'>'+o+'</button>';}).join('')+'</span></div>';
   }else{
     var used={},q=String(it.q||'').replace(/\{(\d)\}/g,function(m,k){used[k]=1;return '</span>'+fieldHTML(it,+k,locked)+'<span class="lab">';});
@@ -935,6 +1010,7 @@ function resultsHTML(){
     });
   });
   h+='</tbody></table></div>';
+  if(lastRemote)h+='<p class="note"><b>Ostatnia odpowiedź: '+fmtTime(lastRemote)+'</b> <span class="ru">последний ответ</span></p>';
   h+='<p class="note">Błąd liczy się wtedy, gdy pierwsza odpowiedź była zła. <span class="ru">Ошибкой считается задание, где первый ответ был неверным, даже если потом исправлено.</span></p><p class="note">Zielony pasek: dobrze za pierwszym razem. Czerwony: błąd. Szary: jeszcze niesprawdzone. <span class="ru">Зелёный: верно с первого раза. Красный: ошибка. Серый: ещё не проверено.</span></p></section>';
   return h;
 }
@@ -950,7 +1026,7 @@ function gw(n){var a=n%10,b=n%100;return n===1?'gwiazdka':((a>=2&&a<=4&&(b<12||b
 function renderSummary(){
   var a=stats(allItems(ALLSUBJ),st);
   $('sum').innerHTML='<span class="chip star">'+ICON.star+'<b>'+a.firstOk+'</b> '+gw(a.firstOk)+'</span>'+
-    '<span class="chip">'+ICON.bolt+'seria <b>'+(ui.streak||0)+'</b></span>'+
+    (VIEW?'':'<span class="chip">'+ICON.bolt+'seria <b>'+(ui.streak||0)+'</b></span>')+
     '<span class="chip">błędy <b>'+(a.pct==null?'–':a.pct+'%')+'</b></span>'+
     '<span class="chip">sprawdzone <b>'+a.checked+' z '+a.total+'</b></span>';
   $('bar').innerHTML='<i class="g" style="width:'+(a.firstOk/a.total*100)+'%"></i><i class="b" style="width:'+(a.errors/a.total*100)+'%"></i>';
@@ -959,39 +1035,42 @@ function renderMain(){
   var r=route();
   if(r.tab==='wyniki'){$('main').innerHTML=resultsHTML();}
   else{var sub=r.set.subjects.filter(function(s){return s.id===r.tab;})[0];$('main').innerHTML=subjectHTML(sub);}
+  lockView();
 }
 function refreshStats(){
   renderTabs();renderSummary();
   ALLSUBJ.forEach(function(s){s.topics.forEach(function(tp){var el=$('ts-'+tp.id);if(el)el.innerHTML=tstat(tp);});});
 }
-function rerenderItem(id){var el=$('i-'+id);if(el)el.outerHTML=itemHTML(ITEM[id]);}
+function lockView(){if(!VIEW)return;Array.prototype.forEach.call($('main').querySelectorAll('input,select,button.segb'),function(e){e.disabled=true;});}
+function rerenderItem(id){var el=$('i-'+id);if(el)el.outerHTML=itemHTML(ITEM[id]);lockView();}
 function S_(id){return st[id]||(st[id]={});}
 var JUST={};
 
 /* ----- actions ----- */
 function checkTask(tid){
-  var t=TASK[tid],did=0,partial=0,almost=0;
+  if(VIEW)return;var t=TASK[tid],did=0,partial=0,almost=0,evs=[];
   t.items.forEach(function(it){
     if(it.kind==='open')return;var s=S_(it.id);if(s.s==='ok')return;s.msg='';
     var r=evalItem(it,s.v);
     if(r==='empty'){rerenderItem(it.id);return;}
     if(r==='partial'){partial++;s.msg='Uzupełnij wszystkie pola.';rerenderItem(it.id);return;}
     if(r==='almost'){almost++;s.msg='Prawie! Sprawdź polskie litery: ą, ę, ł, ó, ś, ż…';rerenderItem(it.id);return;}
-    did++;s.n=(s.n||0)+1;if(!s.f)s.f=r;s.s=r;ui.streak=r==='ok'?(ui.streak||0)+1:0;JUST[it.id]=r==='ok';rerenderItem(it.id);JUST={};
+    did++;s.n=(s.n||0)+1;if(!s.f)s.f=r;s.s=r;s.t=Date.now();s.u=s.t;evs.push([it.id,r,s.v||[],s.t]);ui.streak=r==='ok'?(ui.streak||0)+1:0;JUST[it.id]=r==='ok';rerenderItem(it.id);JUST={};
   });
   var m=$('msg-'+tid);
   if(m)m.textContent=(did||partial||almost)?'':'Najpierw wpisz odpowiedź.';
+  if(evs.length)queue({e:evs});
   save();refreshStats();
 }
 $('main').addEventListener('input',function(e){
-  var el=e.target,id=el.getAttribute('data-it');if(!id||el.tagName==='BUTTON')return;
+  var el=e.target,id=el.getAttribute('data-it');if(VIEW||!id||el.tagName==='BUTTON')return;
   var s=S_(id),i=+el.getAttribute('data-f');s.v=s.v||[];
   var p=el.getAttribute('data-p');
   if(p){s.v[i]=s.v[i]||{};s.v[i][p]=el.value;}else{s.v[i]=el.value;}
   save();
 });
 $('main').addEventListener('change',function(e){
-  var el=e.target;if(el.tagName!=='SELECT')return;var id=el.getAttribute('data-it');if(!id)return;
+  var el=e.target;if(VIEW||el.tagName!=='SELECT')return;var id=el.getAttribute('data-it');if(!id)return;
   var s=S_(id);s.v=s.v||[];s.v[+el.getAttribute('data-f')]=el.value;save();
 });
 $('main').addEventListener('keydown',function(e){
@@ -1002,23 +1081,47 @@ $('main').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;var id,s;
   if(b.hasAttribute('data-task')){checkTask(b.getAttribute('data-task'));return;}
   if(b.hasAttribute('data-show')){id=b.getAttribute('data-show');S_(id).shown=true;save();rerenderItem(id);return;}
-  if(b.hasAttribute('data-self')){id=b.getAttribute('data-self');s=S_(id);var r=b.getAttribute('data-r');if(!s.f)s.f=r;s.s=r;save();rerenderItem(id);refreshStats();return;}
+  if(VIEW)return;
+  if(b.hasAttribute('data-self')){id=b.getAttribute('data-self');s=S_(id);var r=b.getAttribute('data-r');if(!s.f)s.f=r;s.s=r;s.n=(s.n||0)+1;s.t=Date.now();s.u=s.t;queue({e:[[id,r,[],s.t]]});save();rerenderItem(id);refreshStats();return;}
   if(b.hasAttribute('data-m')){id=b.getAttribute('data-it');s=S_(id);s.v=s.v||[];var arr=s.v[0]||[],k=+b.getAttribute('data-m'),at=arr.indexOf(k);if(at>=0)arr.splice(at,1);else arr.push(k);s.v[0]=arr;save();rerenderItem(id);return;}
   if(b.hasAttribute('data-k')){id=b.getAttribute('data-it');s=S_(id);s.v=s.v||[];s.v[+b.getAttribute('data-f')]=+b.getAttribute('data-k');save();rerenderItem(id);return;}
 });
 /* ----- tools ----- */
 function applyRu(){document.body.classList.toggle('no-ru',!ui.ru);$('ruToggle').checked=!!ui.ru;}
 $('ruToggle').addEventListener('change',function(e){ui.ru=e.target.checked;applyRu();save();});
-function resetIdle(){$('resetBox').innerHTML='<button type="button" class="ghost" id="resetBtn">Zacznij od nowa</button>';}
+function resetIdle(){$('resetBox').innerHTML='<button type="button" class="ghost" id="resetBtn">Wyzeruj wszystkie wyniki</button>';}
 $('resetBox').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
-  if(b.id==='resetBtn'){$('resetBox').innerHTML='Usunąć wszystkie odpowiedzi? <span class="ru">Удалить все ответы?</span> <button type="button" class="ghost" id="resetYes">Tak, usuń</button> <button type="button" class="ghost" id="resetNo">Nie</button>';}
-  else if(b.id==='resetYes'){st={};ui.streak=0;save();resetIdle();renderMain();refreshStats();}
+  if(b.id==='resetBtn'){$('resetBox').innerHTML='Usunąć wszystkie wyniki Davyda? <span class="ru">Удалить все результаты Давида?</span> <button type="button" class="ghost" id="resetYes">Tak, usuń</button> <button type="button" class="ghost" id="resetNo">Nie</button>';}
+  else if(b.id==='resetYes'){queue({reset:Date.now()});st={};remoteSig='';ui.streak=0;save();resetIdle();renderMain();refreshStats();}
   else if(b.id==='resetNo'){resetIdle();}
 });
+function renderRole(){
+  var h='';
+  if(!ui.role)h='<section class="who"><h2>Kto korzysta z tej strony?</h2><p class="ru">Кто сейчас пользуется страницей?</p><div class="whob"><button type="button" class="check" data-role="uczen">Jestem Davyd</button><button type="button" class="ghost big" data-role="rodzic">Rodzic: oglądam wyniki</button></div><p class="ru">Davyd решает задания. Родитель только смотрит его ответы и проценты, ничего не меняя.</p></section>';
+  else if(ui.role==='rodzic')h='<div class="vb"><b>Tryb rodzica.</b> Widzisz odpowiedzi Davyda, strona odświeża się sama.'+(lastRemote?' Ostatnia odpowiedź: <b>'+fmtTime(lastRemote)+'</b>.':'')+' <span class="ru">Режим родителя: вы видите ответы Давида, страница обновляется сама.</span></div>';
+  $('role').innerHTML=h;
+}
+function applyRole(){VIEW=ui.role!=='uczen';document.body.classList.toggle('view',VIEW);document.body.classList.toggle('rodzic',ui.role==='rodzic');renderRole();}
+function setRole(r){ui.role=r;applyRole();if(!VIEW){Object.keys(st).forEach(function(id){if(st[id]&&st[id].s)st[id].u=st[id].u||st[id].t||Date.now();});}save();if(r==='rodzic'&&!location.hash){renderTabs();}renderTabs();renderMain();refreshStats();pull();}
+$('role').addEventListener('click',function(e){var b=e.target.closest('button[data-role]');if(b)setRole(b.getAttribute('data-role'));});
+$('roleSwitch').addEventListener('click',function(){ui.role=null;applyRole();save();renderMain();window.scrollTo(0,0);});
 window.addEventListener('hashchange',function(){var r=route();if(ui.set!==r.set.id){ui.set=r.set.id;save();}renderTabs();renderMain();window.scrollTo(0,0);});
 if(!ui.m1){Object.keys(ITEM).forEach(function(id){var it=ITEM[id],s=st[id];if(!s||s.s!=='bad'||!it.f||!it.f.some(function(f){return f.t==='num';}))return;if(evalItem(it,s.v)==='ok'){s.s='ok';s.f='ok';}});ui.m1=1;save();}
+(function(){var m=(location.hash||'').match(/^#imp=(.+)$/);if(!m)return;
+  try{var arr=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
+    arr.forEach(function(a){var id=a[0];if(!ITEM[id]||(a[1]!=='ok'&&a[1]!=='bad'))return;var l=st[id];if(l&&l.s)return;st[id]={f:a[1],s:(a[2]==='ok'||a[2]==='bad')?a[2]:a[1],n:+a[3]||1,v:Array.isArray(a[4])?a[4]:[],t:Date.now()};imported++;});
+    ui.role='uczen';}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}
+})();
+if(!ui.role&&Object.keys(st).some(function(id){return st[id]&&st[id].s;}))ui.role='uczen';
+Object.keys(st).forEach(function(id){var l=st[id];if(l&&l.s&&!l.t)l.t=Date.now();});
+applyRole();save();
 ui.set=route().set.id;applyRu();renderTabs();renderSummary();renderMain();
+pull();flush();
+setInterval(function(){if(VIEW&&!document.hidden)pull();},20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){flush();pull();}});
+window.addEventListener('online',function(){flush();pull();});
 })();
 </script>
 </body>
