@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powtórka tygodnia klasa 5</title>
+<meta name="claude:search" content="Interaktywny trening dla ucznia klasy 5 w polskiej szkole: zadania z matematyki, języka polskiego, historii, geografii i angielskiego z tygodnia 7–9 grudnia. Uczeń liczy na kartce, wpisuje odpowiedź i klika Sprawdź, a strona pokazuje dobre odpowiedzi i procent błędów dla każdego przedmiotu. Wygląda jak zeszyt w kratkę, z tłumaczeniem poleceń na rosyjski. Quiz, ćwiczenia, тренажёр, рабочие листы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Rubik:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: czysta, czytelna strona. Jasne tło, białe karty, dużo powietrza. Fiolet jako jedyny akcent, zieleń i czerwień tylko do oceny, żółta gwiazdka za dobre odpowiedzi. */
+:root{--bg:#f6f3fc;--card:#ffffff;--ink:#221a38;--muted:#6a6385;--line:#e3dcf3;--accent:#6c3ce0;--accent-dk:#4f25b5;--soft:#efe8ff;--accent-ink:#ffffff;--good:#178a55;--good-bg:#e5f6ec;--bad:#c9353f;--bad-bg:#fdecee;--warn:#9a6200;--warn-bg:#fff2d1;--star:#f5b301;--head:#4b23b8;--display:"Baloo 2","Rubik",system-ui,sans-serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15101f;--card:#1f1830;--ink:#efeafb;--muted:#aaa2c4;--line:#352b50;--accent:#a98bff;--accent-dk:#7d5be0;--soft:#2b2146;--accent-ink:#160d2e;--good:#5fd39a;--good-bg:#16342a;--bad:#ff8b93;--bad-bg:#3c1a22;--warn:#f2c565;--warn-bg:#3a2e12;--star:#ffcc33;--head:#34206f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15101f;--card:#1f1830;--ink:#efeafb;--muted:#aaa2c4;--line:#352b50;--accent:#a98bff;--accent-dk:#7d5be0;--soft:#2b2146;--accent-ink:#160d2e;--good:#5fd39a;--good-bg:#16342a;--bad:#ff8b93;--bad-bg:#3c1a22;--warn:#f2c565;--warn-bg:#3a2e12;--star:#ffcc33;--head:#34206f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--body);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.ru{color:var(--muted);font-style:italic;font-size:.86em}
+body.no-ru .ru{display:none}
+.ic{width:1.1em;height:1.1em;fill:currentColor;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{background:var(--head);color:#fff;border-radius:22px;padding:22px 22px 20px;display:grid;gap:16px}
+.top h1{font:700 2.1rem/1.1 var(--display)}
+.top p{margin:6px 0 0;color:rgba(255,255,255,.9);max-width:46ch}
+.top .ru{color:rgba(255,255,255,.72);display:block;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:.95rem}
+.chip b{font:700 1.15rem/1 var(--display)}
+.chip.star .ic{color:var(--star)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.2)}
+.bar i{display:block;height:100%}
+.bar .g{background:#5fe0a0}.bar .b{background:#ff9aa1}
+</style>
+<header class="top">
+  <div>
+    <h1>Cześć, Davyd!</h1>
+    <p>Policz na kartce, wpisz odpowiedź i kliknij „Sprawdź”.
+      <span class="ru">Реши на листике, впиши ответ и нажми «Sprawdź».</span></p>
+  </div>
+  <div class="chips" id="sum" aria-live="polite"></div>
+  <div class="bar" id="bar" role="img" aria-label="Postęp"></div>
+</header>
+
+<style>
+.sets{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 0}
+.setb{flex:1 1 150px;display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+.setb b{font:700 1.15rem/1.2 var(--display)}
+.setb span:not(.pill){grid-column:1;color:var(--muted);font-size:.88rem}
+.setb .pill{grid-column:2;grid-row:1/3}
+.setb[aria-current="true"]{border-color:var(--accent);background:var(--soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 12px;position:sticky;top:0;z-index:5;background:var(--bg)}
+@media (min-width:700px){.tabs{flex-wrap:wrap;overflow-x:visible}}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500}
+.tab[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.pill{display:inline-block;min-width:2.6em;text-align:center;border-radius:999px;padding:1px 8px;font-size:.8rem;font-weight:700;background:var(--soft);color:var(--ink)}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+</style>
+<div class="sets" id="sets" aria-label="Zestawy zadań"></div>
+<nav class="tabs" id="tabs" aria-label="Przedmioty"></nav>
+
+<style>
+.topic{margin:8px 0 44px;display:grid;gap:16px}
+.topic>header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.topic h2{font:700 1.7rem/1.15 var(--display)}
+.topic h2 small{display:block;font:italic 400 .95rem/1.3 var(--body);color:var(--muted);margin-top:2px}
+body.no-ru .topic h2 small{display:none}
+.tstat{font-size:.9rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.done{display:inline-flex;align-items:center;gap:6px;background:var(--good-bg);color:var(--good);border-radius:999px;padding:4px 12px;font-weight:700}
+.done .ic{color:var(--star)}
+.read{background:var(--soft);border-radius:16px;padding:0 18px}
+.read summary{cursor:pointer;font-weight:700;color:var(--accent);padding:14px 0}
+.read .rb{padding:0 0 16px;display:grid;gap:12px;max-width:62ch}
+.read p{margin:0}
+.read table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);border-radius:10px;overflow:hidden}
+.read th,.read td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.read th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.scroll{overflow-x:auto}
+.read pre{margin:0;padding:12px 16px;background:var(--card);border-radius:10px;overflow-x:auto;font:600 1.05rem/1.35 ui-monospace,Menlo,Consolas,monospace}
+.task{background:var(--card);border-radius:18px;padding:20px 18px 18px;display:grid;gap:6px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(60,30,140,.35)}
+@media (min-width:600px){.task{padding:24px 24px 22px}}
+.task h3{font:700 1.15rem/1.35 var(--body);display:flex;gap:12px;align-items:flex-start}
+.no{flex:0 0 auto;width:1.8em;height:1.8em;border-radius:10px;background:var(--soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font:700 1rem var(--display)}
+.task>.ru{margin:0 0 0 calc(1.8em + 12px)}
+.items{display:grid}
+.item{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.q{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.q .lab{font-weight:500;font-size:1.08rem}
+.q .lab i{color:var(--muted)}
+.item>.ru{margin:0}
+.in{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:48px;font-size:1.08rem}
+.in:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 4px var(--soft)}
+.in.num{width:5.6em;text-align:center}
+.in.txt{width:min(100%,14em)}
+.in.wide{width:min(100%,19em)}
+.in:disabled,.segb:disabled,select:disabled{opacity:1;cursor:default}
+.item.ok .in{border-color:var(--good);background:var(--good-bg)}
+.item.bad .in{border-color:var(--bad)}
+.pre,.suf{font-weight:500}
+.fin{display:inline-flex;align-items:center;gap:8px}
+.fin .in{width:3.4em;text-align:center;padding:6px 4px;min-height:42px}
+.stack{display:inline-grid;gap:4px;justify-items:center}
+.stack hr{width:100%;border:0;border-top:3px solid var(--ink);border-radius:2px;margin:0}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-weight:700}
+.fr b{border-bottom:2px solid currentColor;padding:0 .3em}.fr i{font-style:normal;padding:0 .3em;color:inherit}
+.seg{display:inline-flex;flex-wrap:wrap;gap:8px}
+.segb{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 16px;min-height:48px;cursor:pointer;font-weight:500;text-align:left}
+.segb:hover{border-color:var(--accent)}
+.segb.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.item.ok .segb.on{background:var(--good);border-color:var(--good);color:#fff}
+select.in{min-width:9em;max-width:100%}
+.fb{font-weight:700;display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-self:start;border-radius:999px;padding:4px 14px}
+.item.ok .fb{color:var(--good);background:var(--good-bg)}
+.item.bad .fb{color:var(--bad);background:var(--bad-bg);border-radius:14px}
+.fb .ans{color:var(--ink);font-weight:400}
+.item.just .fb{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:10px}
+.check{background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;padding:12px 30px;font:700 1.15rem var(--display);cursor:pointer;min-height:50px;box-shadow:0 4px 0 var(--accent-dk)}
+.check:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-dk)}
+.msg{color:var(--muted);font-weight:500}
+.sample{margin:0;padding:10px 14px;background:var(--soft);border-radius:12px}
+.res{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+.res th,.res td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res th:first-child,.res td:first-child{text-align:left;white-space:normal;min-width:11em}
+.res thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.res tr.subj td{font-weight:700}
+.res tr.set td{font-weight:700;background:var(--soft)}
+.res tr.all td{font-weight:700;background:var(--accent);color:var(--accent-ink)}
+.res tr.all .ru{color:inherit;opacity:.8}
+.mini{display:flex;width:70px;height:8px;border-radius:4px;overflow:hidden;background:var(--line);margin-left:auto}
+.mini .g{background:var(--good)}.mini .b{background:var(--bad)}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+footer{color:var(--muted);font-size:.88rem;display:grid;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tools label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.ghost{background:none;border:2px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+<main id="main"></main>
+<footer>
+  <div class="tools">
+    <label><input type="checkbox" id="ruToggle"> Русский перевод</label>
+    <span id="resetBox"><button type="button" class="ghost" id="resetBtn">Zacznij od nowa</button></span>
+  </div>
+  <div>Wyniki zapisują się tylko na tym urządzeniu. <span class="ru">Результаты сохраняются только на этом устройстве.</span></div>
+</footer>
+</div>
+
+<script id="logic">
+/* ---------- helpers for content ---------- */
+var fr=function(n,d){return '<span class="fr"><b>'+n+'</b><i>'+d+'</i></span>';};
+var mx=function(w,n,d){return '<b>'+w+'</b>'+fr(n,d);};
+var T=function(ans,o){return Object.assign({t:'text',ans:[].concat(ans)},o||{});};      // dowolna pisownia bez polskich znaków też przejdzie
+var P=function(ans,o){return Object.assign({t:'text',ans:[].concat(ans),strict:true},o||{});}; // polskie znaki wymagane
+var H=function(has,ex,o){return Object.assign({t:'text',has:[].concat(has),ex:ex},o||{});};  // wystarczy, że odpowiedź zawiera słowo
+var N=function(ans,o){return Object.assign({t:'num',ans:String(ans)},o||{});};
+var F=function(w,n,d,o){return Object.assign({t:'frac',w:w,n:n,d:d},o||{});};
+var C=function(opts,ans){return {t:'choice',opts:opts,ans:ans};};
+var S=function(opts,ans){return {t:'select',opts:opts,ans:ans};};
+var PF=function(ans){return C(['Prawda','Fałsz'],ans?0:1);};
+var open_=function(id,q,ru,sample){return {id:id,kind:'open',q:q,ru:ru,sample:sample||''};};
+
+var DIV_PRE=' 123\n-----\n 738 : 6\n-6\n---\n 13\n-12\n---\n  18\n -18\n ---\n   0';
+
+var SUBJECTS=[
+/* ================= MATEMATYKA ================= */
+{id:'matematyka',name:'Matematyka',topics:[
+ {id:'dziel',title:'Dzielenie pisemne',ru:'Письменное деление (столбиком)',
+  read:'<p>Dzielenie pisemne to dzielenie „w słupku”. Dzielimy od lewej strony, cyfra po cyfrze. Powtarzamy cztery kroki: <b>podziel, pomnóż, odejmij, spisz</b> następną cyfrę.</p><p class="ru">Делим слева направо, цифра за цифрой. Повторяем четыре шага: раздели, умножь, вычти, снеси следующую цифру.</p><pre>'+DIV_PRE+'</pre><p>7 : 6 = 1, zostaje 1. Spisujemy 3 i mamy 13. 13 : 6 = 2, zostaje 1. Spisujemy 8 i mamy 18. 18 : 6 = 3, zostaje 0.</p><p><b>Sprawdzenie:</b> 123 · 6 = 738. <span class="ru">Проверка всегда умножением.</span></p><p>Słowa: dzielna (делимое), dzielnik (делитель), iloraz (частное), reszta (остаток).</p>',
+  tasks:[
+   {id:'d1',pl:'Oblicz pisemnie na kartce i wpisz wynik.',ru:'Раздели столбиком на листике и впиши ответ.',items:[
+     {id:'d1a',q:'84 : 4 =',f:[N(21)]},{id:'d1b',q:'96 : 3 =',f:[N(32)]},{id:'d1c',q:'245 : 5 =',f:[N(49)]},
+     {id:'d1d',q:'952 : 7 =',f:[N(136)]},{id:'d1e',q:'1248 : 4 =',f:[N(312)]},{id:'d1f',q:'2135 : 5 =',f:[N(427)]}]},
+   {id:'d2',pl:'Uwaga na zero w wyniku!',ru:'Внимание: в ответе будет ноль в середине.',items:[
+     {id:'d2a',q:'612 : 3 =',f:[N(204)]},{id:'d2b',q:'824 : 4 =',f:[N(206)]},{id:'d2c',q:'4535 : 5 =',f:[N(907)]}]},
+   {id:'d3',pl:'Dzielenie z resztą. Wpisz wynik i resztę.',ru:'Деление с остатком. Впиши ответ и остаток (r = reszta).',items:[
+     {id:'d3a',q:'125 : 4 =',f:[N(31),N(1,{pre:'r'})]},{id:'d3b',q:'347 : 5 =',f:[N(69),N(2,{pre:'r'})]},{id:'d3c',q:'500 : 7 =',f:[N(71),N(3,{pre:'r'})]}]},
+   {id:'d4',pl:'Zadania tekstowe.',ru:'Текстовые задачи.',items:[
+     {id:'d4a',q:'W 6 skrzynkach są razem 144 jabłka, w każdej tyle samo. Ile jabłek jest w jednej skrzynce?',ru:'В 6 ящиках всего 144 яблока, в каждом поровну. Сколько яблок в одном ящике?',f:[N(24,{suf:'jabłka'})]},
+     {id:'d4b',q:'Bilet do kina kosztuje 9 zł. Ile biletów można kupić za 135 zł?',ru:'Билет в кино стоит 9 злотых. Сколько билетов можно купить на 135 злотых?',f:[N(15,{suf:'biletów'})]},
+     {id:'d4c',q:'Na wycieczkę jedzie 250 uczniów. Do jednego busa wchodzi 8 osób. Ile busów potrzeba?',ru:'На экскурсию едут 250 учеников. В один микроавтобус помещается 8 человек. Сколько микроавтобусов нужно?',f:[N(32,{suf:'busy'})],hint:'250 : 8 = 31 r 2. Dla 2 osób potrzebny jest jeszcze jeden bus.'}]},
+   {id:'d5',pl:'Sprawdź mnożeniem, czy wynik jest dobry.',ru:'Проверь умножением, верный ли ответ.',items:[
+     {id:'d5a',q:'456 : 8 = 57',f:[C(['Dobrze','Źle'],0)]},{id:'d5b',q:'371 : 7 = 54',f:[C(['Dobrze','Źle'],1)]},
+     {id:'d5c',q:'Jaki jest dobry wynik? 371 : 7 =',f:[N(53)]}]}
+  ]},
+ {id:'ulamki',title:'Ułamki zwykłe i liczby mieszane',ru:'Обыкновенные дроби и смешанные числа',
+  read:'<p>Ułamek zwykły pokazuje część całości, na przykład '+fr(3,4)+' pizzy. Liczba na górze to <b>licznik</b> (числитель), liczba na dole to <b>mianownik</b> (знаменатель).</p><div class="scroll"><table><tr><th>Po polsku</th><th>По-русски</th><th>Przykład</th></tr><tr><td>ułamek właściwy: licznik mniejszy od mianownika</td><td>правильная дробь, меньше 1</td><td>'+fr(3,4)+'</td></tr><tr><td>ułamek niewłaściwy: licznik równy mianownikowi lub większy</td><td>неправильная дробь, равна 1 или больше</td><td>'+fr(7,3)+' '+fr(4,4)+'</td></tr><tr><td>liczba mieszana: całości i ułamek</td><td>смешанное число</td><td>'+mx(2,1,3)+'</td></tr></table></div><p><b>Ułamek niewłaściwy na liczbę mieszaną:</b> dzielimy licznik przez mianownik. '+fr(7,3)+': 7 : 3 = 2 r 1, więc '+fr(7,3)+' = '+mx(2,1,3)+'.</p><p class="ru">Делим числитель на знаменатель. Результат это целые, остаток это новый числитель, знаменатель не меняется.</p><p><b>Liczba mieszana na ułamek niewłaściwy:</b> całości · mianownik + licznik. '+mx(2,3,4)+': 2 · 4 + 3 = 11, więc '+mx(2,3,4)+' = '+fr(11,4)+'.</p><p class="ru">Умножаем целые на знаменатель и прибавляем числитель. Знаменатель не меняется.</p>',
+  tasks:[
+   {id:'u1',pl:'Zaznacz wszystkie ułamki niewłaściwe.',ru:'Отметь все неправильные дроби.',items:[
+     {id:'u1a',kind:'multi',opts:[fr(2,5),fr(7,4),fr(9,9),fr(1,8),fr(12,5),fr(3,10)],plain:['2/5','7/4','9/9','1/8','12/5','3/10'],ans:[1,2,4]}]},
+   {id:'u2',pl:'Zamień na liczbę mieszaną.',ru:'Преврати в смешанное число. Если дробной части нет, оставь её пустой.',items:[
+     {id:'u2a',q:fr(9,4)+' =',f:[F(2,1,4)]},{id:'u2b',q:fr(11,5)+' =',f:[F(2,1,5)]},{id:'u2c',q:fr(17,6)+' =',f:[F(2,5,6)]},
+     {id:'u2d',q:fr(20,7)+' =',f:[F(2,6,7)]},{id:'u2e',q:fr(15,3)+' =',f:[F(5,null,null)]},{id:'u2f',q:fr(25,8)+' =',f:[F(3,1,8)]}]},
+   {id:'u3',pl:'Zamień na ułamek niewłaściwy.',ru:'Преврати в неправильную дробь.',items:[
+     {id:'u3a',q:mx(1,2,3)+' =',f:[F(null,5,3)]},{id:'u3b',q:mx(3,1,2)+' =',f:[F(null,7,2)]},{id:'u3c',q:mx(2,4,5)+' =',f:[F(null,14,5)]},
+     {id:'u3d',q:mx(4,3,8)+' =',f:[F(null,35,8)]},{id:'u3e',q:mx(5,1,6)+' =',f:[F(null,31,6)]}]},
+   {id:'u4',pl:'Wybierz znak: <, = lub >.',ru:'Выбери знак.',items:[
+     {id:'u4a',q:fr(5,5)+' {0} 1',f:[C(['<','=','>'],1)]},{id:'u4b',q:fr(7,8)+' {0} 1',f:[C(['<','=','>'],0)]},
+     {id:'u4c',q:fr(9,4)+' {0} 2',f:[C(['<','=','>'],2)]},{id:'u4d',q:mx(3,1,2)+' {0} '+fr(7,2),f:[C(['<','=','>'],1)]}]},
+   {id:'u5',pl:'Zadania tekstowe.',ru:'Текстовые задачи.',items:[
+     {id:'u5a',q:'Pizza jest podzielona na 8 kawałków. Dzieci zjadły 11 kawałków. Ile pizz zjadły? Wpisz liczbę mieszaną.',ru:'Пицца разрезана на 8 кусков. Дети съели 11 кусков. Сколько пицц они съели? Впиши смешанное число.',f:[F(1,3,8,{suf:'pizzy'})]},
+     {id:'u5b',q:'Kuba pije codziennie '+fr(1,2)+' litra mleka. Ile litrów wypije przez 7 dni?',ru:'Куба каждый день пьёт 1/2 литра молока. Сколько литров он выпьет за 7 дней?',f:[F(3,1,2,{suf:'litra'})]},
+     {id:'u5c',q:'Mama pokroiła każde ciasto na 6 kawałków. Zostało '+mx(2,1,6)+' ciasta. Ile kawałków zostało?',ru:'Мама разрезала каждый пирог на 6 кусков. Осталось 2 1/6 пирога. Сколько кусков осталось?',f:[N(13,{suf:'kawałków'})]}]},
+   {id:'u6',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('u6a','Narysuj '+mx(2,1,4)+' jako koła podzielone na ćwiartki.','Нарисуй 2 1/4 в виде кругов, разделённых на четвертинки.','Dwa całe koła i jedna ćwiartka trzeciego koła.')]}
+  ]}
+]},
+/* ================= POLSKI ================= */
+{id:'polski',name:'Polski',topics:[
+ {id:'stop',title:'Stopniowanie przymiotników',ru:'Степени сравнения прилагательных',
+  read:'<p>Przymiotnik odpowiada na pytania: jaki? jaka? jakie? Stopniujemy go, kiedy coś porównujemy. Są trzy stopnie.</p><div class="scroll"><table><tr><th>Stopień</th><th>По-русски</th><th>Przykład</th></tr><tr><td>równy</td><td>положительная</td><td>ciepły</td></tr><tr><td>wyższy: -szy, -ejszy</td><td>сравнительная</td><td>cieplejszy</td></tr><tr><td>najwyższy: naj- + stopień wyższy</td><td>превосходная</td><td>najcieplejszy</td></tr></table></div><p><b>Regularne:</b> młody, młodszy, najmłodszy.<br><b>Opisowe</b> (bardziej, najbardziej): interesujący, bardziej interesujący, najbardziej interesujący.<br><b>Nieregularne:</b> dobry, lepszy, najlepszy · zły, gorszy, najgorszy · duży, większy, największy · mały, mniejszy, najmniejszy.</p><p>Niektórych przymiotników nie stopniujemy: drewniany, szkolny, polski.</p><p class="ru">Три способа: обычный (с окончанием), описательный (со словами bardziej, najbardziej) и неправильный (слово меняется целиком). Некоторые прилагательные степеней не имеют: деревянный, школьный, польский.</p>',
+  tasks:[
+   {id:'s1',pl:'Wpisz stopień wyższy i najwyższy.',ru:'Впиши сравнительную и превосходную степень.',items:[
+     {id:'s1a',q:'stary',f:[P('starszy',{ph:'wyższy'}),P('najstarszy',{ph:'najwyższy'})]},
+     {id:'s1b',q:'ładny',f:[P('ładniejszy',{ph:'wyższy'}),P('najładniejszy',{ph:'najwyższy'})]},
+     {id:'s1c',q:'wysoki',f:[P('wyższy',{ph:'wyższy'}),P('najwyższy',{ph:'najwyższy'})]},
+     {id:'s1d',q:'szybki',f:[P('szybszy',{ph:'wyższy'}),P('najszybszy',{ph:'najwyższy'})]},
+     {id:'s1e',q:'zimny',f:[P('zimniejszy',{ph:'wyższy'}),P('najzimniejszy',{ph:'najwyższy'})]}]},
+   {id:'s2',pl:'Stopniuj opisowo: bardziej, najbardziej.',ru:'Образуй степени со словами bardziej и najbardziej.',items:[
+     {id:'s2a',q:'zmęczony',f:[P('bardziej zmęczony',{ph:'wyższy',wide:1}),P('najbardziej zmęczony',{ph:'najwyższy',wide:1})]},
+     {id:'s2b',q:'kolorowy',f:[P('bardziej kolorowy',{ph:'wyższy',wide:1}),P('najbardziej kolorowy',{ph:'najwyższy',wide:1})]},
+     {id:'s2c',q:'uparty',f:[P('bardziej uparty',{ph:'wyższy',wide:1}),P('najbardziej uparty',{ph:'najwyższy',wide:1})]}]},
+   {id:'s3',pl:'Wpisz przymiotnik w dobrym stopniu.',ru:'Впиши прилагательное в нужной степени.',items:[
+     {id:'s3a',q:'Mój pies jest {0} niż twój. <i>(duży)</i>',f:[P('większy')]},
+     {id:'s3b',q:'Sobota to {0} dzień tygodnia. <i>(dobry)</i>',f:[P('najlepszy')]},
+     {id:'s3c',q:'Dziś pogoda jest {0} niż wczoraj. <i>(zły)</i>',f:[P('gorsza')]},
+     {id:'s3d',q:'Ola jest {0} w całej klasie. <i>(młody)</i>',f:[P('najmłodsza')]}]},
+   {id:'s4',pl:'Jaki to stopień?',ru:'Какая это степень?',items:[
+     {id:'s4a',q:'najszybszy',f:[C(['równy','wyższy','najwyższy'],2)]},{id:'s4b',q:'milszy',f:[C(['równy','wyższy','najwyższy'],1)]},
+     {id:'s4c',q:'wesoły',f:[C(['równy','wyższy','najwyższy'],0)]},{id:'s4d',q:'bardziej słony',f:[C(['równy','wyższy','najwyższy'],1)]},
+     {id:'s4e',q:'najgorszy',f:[C(['równy','wyższy','najwyższy'],2)]}]},
+   {id:'s5',pl:'Zaznacz przymiotniki, których nie stopniujemy.',ru:'Отметь прилагательные, у которых нет степеней сравнения.',items:[
+     {id:'s5a',kind:'multi',opts:['drewniany','wysoki','szkolny','smaczny','papierowy'],ans:[0,2,4]}]}
+  ]},
+ {id:'nie',title:'Pisownia „nie” z liczebnikiem',ru:'Правописание «nie» с числительными',
+  read:'<p>„Nie” z liczebnikami piszemy <b>osobno</b>: nie pięć, nie trzeci, nie dwoje, nie sto. Liczebnik odpowiada na pytania: ile? który z kolei?</p><p class="ru">«Nie» с числительными пишется раздельно.</p><p><b>Wyjątki piszemy razem:</b> niejeden (= wielu), niewiele, niewielu, niemało.</p><p class="ru">Исключения пишутся слитно: niejeden (многие), niewiele (немного), niewielu (немногие), niemało (немало).</p><p>Uwaga: „nie jeden” piszemy osobno, kiedy coś przeciwstawiamy: Mam nie jeden, ale dwa koty.</p>',
+  tasks:[
+   {id:'n1',pl:'Razem czy osobno?',ru:'Слитно (razem) или раздельно (osobno)?',items:[
+     {id:'n1a',q:'(nie)dwa',f:[C(['razem','osobno'],1)]},{id:'n1b',q:'(nie)wiele',f:[C(['razem','osobno'],0)]},
+     {id:'n1c',q:'(nie)pierwszy',f:[C(['razem','osobno'],1)]},{id:'n1d',q:'(nie)mało',f:[C(['razem','osobno'],0)]},
+     {id:'n1e',q:'(nie)sto',f:[C(['razem','osobno'],1)]},{id:'n1f',q:'(nie)troje',f:[C(['razem','osobno'],1)]},
+     {id:'n1g',q:'(nie)wielu',f:[C(['razem','osobno'],0)]}]},
+   {id:'n2',pl:'Wpisz wyraz z nawiasu razem albo osobno.',ru:'Впиши слово из скобок слитно или раздельно.',items:[
+     {id:'n2a',q:'To {0} raz, kiedy się spóźniłeś. <i>(nie)pierwszy</i>',f:[P('nie pierwszy')]},
+     {id:'n2b',q:'W klasie zostało {0} uczniów. <i>(nie)wielu</i>',f:[P('niewielu')]},
+     {id:'n2c',q:'Kupiłem {0}, lecz cztery bułki. <i>(nie)trzy</i>',f:[P('nie trzy')]},
+     {id:'n2d',q:'{0} chciałby mieć takiego psa. <i>(nie)jeden</i>',f:[P('niejeden')]},
+     {id:'n2e',q:'Zdobyłam {0} punktów w grze. <i>(nie)mało</i>',f:[P('niemało')]},
+     {id:'n2f',q:'Przyszło {0}, ale troje dzieci. <i>(nie)dwoje</i>',f:[P('nie dwoje')]}]},
+   {id:'n3',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('n3a','Ułóż dwa zdania: jedno ze słowem „niewiele”, drugie z „nie pięć”.','Составь два предложения: одно со словом «niewiele», второе с «nie pięć».','W szklance zostało niewiele soku. Mam nie pięć, ale sześć kredek.')]}
+  ]},
+ {id:'sienk',title:'Henryk Sienkiewicz, autor „Janka Muzykanta”',ru:'Автор «Янко-музыканта»',
+  read:'<p>„Janka Muzykanta” napisał <b>Henryk Sienkiewicz</b>. Urodził się 5 maja 1846 roku w Woli Okrzejskiej. Pisał nowele i powieści historyczne. Czasem podpisywał się pseudonimem <b>Litwos</b>. W <b>1905</b> roku dostał literacką Nagrodę Nobla. Zmarł w 1916 roku w Szwajcarii.</p><p class="ru">«Янко-музыканта» написал Генрик Сенкевич. Родился в 1846 году в Воле-Окшейской. Писал новеллы и исторические романы, иногда под псевдонимом Litwos. В 1905 году получил Нобелевскую премию по литературе.</p><p><b>Inne utwory:</b> „Latarnik”, „W pustyni i w puszczy”, „Krzyżacy”, „Quo vadis”, „Ogniem i mieczem”, „Potop”, „Pan Wołodyjowski”.</p><p><b>Nowela</b> to krótki utwór pisany prozą. Ma jeden główny wątek i mało bohaterów. „Janko Muzykant” opowiada o biednym chłopcu ze wsi, który kochał muzykę i marzył o skrzypcach.</p><p class="ru">Новелла это короткое произведение в прозе с одной сюжетной линией. Янко мечтал о скрипке.</p>',
+  tasks:[
+   {id:'h1',pl:'Odpowiedz na pytania.',ru:'Ответь на вопросы.',items:[
+     {id:'h1a',q:'Kto napisał „Janka Muzykanta”?',f:[H(['sienkiewicz'],'Henryk Sienkiewicz',{wide:1})]},
+     {id:'h1b',q:'W którym roku autor dostał Nagrodę Nobla?',f:[N(1905)]},
+     {id:'h1c',q:'Gdzie urodził się autor?',f:[C(['w Woli Okrzejskiej','w Warszawie','w Krakowie'],0)]},
+     {id:'h1d',q:'Jakiego pseudonimu używał?',f:[H(['litwos'],'Litwos')]}]},
+   {id:'h2',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'h2a',q:'Henryk Sienkiewicz pisał tylko wiersze.',f:[PF(false)]},
+     {id:'h2b',q:'„Janko Muzykant” to nowela.',f:[PF(true)]},
+     {id:'h2c',q:'„W pustyni i w puszczy” napisał Henryk Sienkiewicz.',f:[PF(true)]},
+     {id:'h2d',q:'Henryk Sienkiewicz urodził się w Warszawie.',f:[PF(false)]}]},
+   {id:'h3',pl:'Wymień trzy inne utwory Henryka Sienkiewicza.',ru:'Назови три других произведения Сенкевича.',items:[
+     {id:'h3a',kind:'set',q:'',f:[T([],{wide:1,ph:'tytuł 1'}),T([],{wide:1,ph:'tytuł 2'}),T([],{wide:1,ph:'tytuł 3'})],
+      pool:['latarnik','w pustyni i w puszczy','krzyzacy','quo vadis','ogniem i mieczem','potop','pan wolodyjowski'],sample:'na przykład: Latarnik, Krzyżacy, Quo vadis',exv:['Latarnik','Krzyżacy','Quo vadis']}]},
+   {id:'h4',pl:'O noweli i o Janku.',ru:'О новелле и о Янко.',items:[
+     {id:'h4a',q:'Co to jest nowela?',f:[C(['krótki utwór prozą z jednym głównym wątkiem','długi wiersz o bohaterach','sztuka grana w teatrze'],0)]},
+     {id:'h4b',q:'O czym marzył Janko? Marzył o',f:[H(['skrzypc'],'skrzypcach')]}]}
+  ]}
+]},
+/* ================= HISTORIA ================= */
+{id:'historia',name:'Historia',topics:[
+ {id:'chrz',title:'Początki chrześcijaństwa',ru:'Начало христианства',
+  read:'<p>Chrześcijaństwo powstało w <b>I wieku n.e. w Palestynie</b>, która należała wtedy do Cesarstwa Rzymskiego. Zaczęło się od nauczania <b>Jezusa z Nazaretu</b>. Jezus głosił miłość do Boga i do ludzi. Został ukrzyżowany w Jerozolimie.</p><p class="ru">Христианство возникло в I веке н. э. в Палестине, которая тогда принадлежала Римской империи. Оно началось с учения Иисуса из Назарета.</p><p>Uczniowie Jezusa, czyli <b>apostołowie</b>, głosili jego nauki w wielu krajach. Najbardziej znani to św. Piotr i św. <b>Paweł z Tarsu</b>.</p><p>Chrześcijanie wierzyli w jednego Boga i nie chcieli czcić cesarza jak boga. Dlatego Rzymianie ich <b>prześladowali</b>. Chrześcijanie spotykali się w ukryciu, a ich znakiem była <b>ryba</b>.</p><p class="ru">Христиане верили в одного Бога и не хотели поклоняться императору как богу. Поэтому римляне их преследовали. Их знаком была рыба.</p><p>W <b>313 roku</b> cesarz <b>Konstantyn Wielki</b> wydał <b>edykt mediolański</b>: chrześcijanie mogli swobodnie wyznawać swoją wiarę. Pod koniec IV wieku, za cesarza <b>Teodozjusza Wielkiego</b>, chrześcijaństwo stało się religią panującą w cesarstwie.</p><p class="ru">В 313 году император Константин Великий издал Миланский эдикт: христиане могли свободно исповедовать веру. В конце IV века, при Феодосии Великом, христианство стало господствующей религией империи.</p><p>Świętą księgą chrześcijan jest <b>Biblia</b>. Składa się ze Starego i Nowego Testamentu.</p>',
+  tasks:[
+   {id:'c1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'c1a',q:'Gdzie powstało chrześcijaństwo?',f:[C(['w Palestynie','w Egipcie','w Grecji'],0)]},
+     {id:'c1b',q:'Kiedy powstało?',f:[C(['w I wieku n.e.','w IV wieku n.e.','w X wieku n.e.'],0)]},
+     {id:'c1c',q:'Kim byli apostołowie?',f:[C(['rzymskimi żołnierzami','uczniami Jezusa, którzy głosili jego nauki','cesarzami Rzymu'],1)]},
+     {id:'c1d',q:'Dlaczego Rzymianie prześladowali chrześcijan?',f:[C(['bo chrześcijanie nie płacili podatków','bo chrześcijanie mieszkali w Palestynie','bo chrześcijanie nie chcieli czcić cesarza jak boga'],2)]},
+     {id:'c1e',q:'Co zmienił edykt mediolański?',f:[C(['zakazał chrześcijaństwa','chrześcijanie mogli swobodnie wyznawać wiarę','podzielił cesarstwo na dwie części'],1)]}]},
+   {id:'c2',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'c2a',q:'W {0} roku cesarz {1} wydał edykt mediolański.',f:[N(313),H(['konstantyn'],'Konstantyn Wielki',{wide:1})]},
+     {id:'c2b',q:'Świętą księgą chrześcijan jest {0}.',f:[H(['bibli'],'Biblia')]},
+     {id:'c2c',q:'Biblia składa się ze {0} i {1} Testamentu.',f:[H(['star'],'Starego'),H(['now'],'Nowego')]},
+     {id:'c2d',q:'Znakiem pierwszych chrześcijan była {0}.',f:[H(['ryb'],'ryba')]}]},
+   {id:'c3',pl:'Połącz postać z opisem.',ru:'Соедини человека с описанием.',items:(function(){var o=['wydał edykt mediolański','za jego rządów chrześcijaństwo stało się religią panującą','jego nauczanie dało początek chrześcijaństwu','apostoł, który głosił nauki Jezusa w wielu krajach'];return [
+     {id:'c3a',q:'Jezus z Nazaretu',f:[S(o,2)]},{id:'c3b',q:'Paweł z Tarsu',f:[S(o,3)]},{id:'c3c',q:'Konstantyn Wielki',f:[S(o,0)]},{id:'c3d',q:'Teodozjusz Wielki',f:[S(o,1)]}];})()},
+   {id:'c4',pl:'Co było najpierw? Ustaw wydarzenia od 1 (najstarsze) do 4.',ru:'Что было раньше? Расставь события от 1 (самое раннее) до 4.',items:(function(){var o=['1','2','3','4'];return [
+     {id:'c4a',q:'edykt mediolański',f:[S(o,2)]},{id:'c4b',q:'nauczanie Jezusa',f:[S(o,0)]},
+     {id:'c4c',q:'chrześcijaństwo religią panującą w cesarstwie',f:[S(o,3)]},{id:'c4d',q:'prześladowania chrześcijan',f:[S(o,1)]}];})()}
+  ]}
+]},
+/* ================= GEOGRAFIA ================= */
+{id:'geografia',name:'Geografia',topics:[
+ {id:'maz',title:'Krajobraz Niziny Mazowieckiej',ru:'Ландшафт Мазовецкой низменности',
+  read:'<p>Nizina Mazowiecka leży w <b>środkowej Polsce</b> i jest jedną z największych krain geograficznych kraju. Teren jest <b>płaski</b> lub lekko pofalowany. Nie ma gór.</p><p class="ru">Мазовецкая низменность находится в центральной Польше. Местность равнинная, гор нет.</p><p>Przez nizinę płynie <b>Wisła</b>, najdłuższa rzeka Polski. Wpadają do niej <b>Narew, Bug i Pilica</b>. Największe miasto to <b>Warszawa</b>, stolica Polski.</p><p class="ru">Через низменность течёт Висла. В неё впадают Нарев, Буг и Пилица. Самый большой город Варшава, столица Польши.</p><p>Krajobraz jest głównie <b>rolniczy</b>: większość terenu zajmują pola. Gleby są mało urodzajne, dlatego uprawia się tu <b>żyto, ziemniaki i owies</b>. W okolicach <b>Grójca</b> rosną wielkie sady jabłoniowe.</p><p class="ru">Ландшафт в основном сельскохозяйственный. Выращивают рожь, картофель и овёс. Возле Груйца большие яблоневые сады.</p><p>Koło Warszawy leży <b>Puszcza Kampinoska</b>. Chroni ją Kampinoski Park Narodowy, a jego symbolem jest <b>łoś</b>. W Żelazowej Woli urodził się kompozytor Fryderyk Chopin.</p><p class="ru">Рядом с Варшавой Кампиноская пуща, её охраняет национальный парк, его символ лось. В Желязовой Воле родился Шопен.</p>',
+  tasks:[
+   {id:'g1',pl:'Odpowiedz na pytania.',ru:'Ответь на вопросы.',items:[
+     {id:'g1a',q:'W której części Polski leży Nizina Mazowiecka?',f:[C(['w północnej','w środkowej','w południowej'],1)]},
+     {id:'g1b',q:'Jakie jest największe miasto tej krainy?',f:[H(['warszaw'],'Warszawa')]},
+     {id:'g1c',kind:'set',q:'Wymień trzy rzeki, które płyną przez Nizinę Mazowiecką.',f:[T([],{ph:'rzeka 1'}),T([],{ph:'rzeka 2'}),T([],{ph:'rzeka 3'})],pool:['wisla','bug','narew','pilica'],sample:'Wisła, Bug, Narew, Pilica (trzy z nich)',exv:['Wisła','Bug','Narew']},
+     {id:'g1d',q:'Jaki jest teren?',f:[C(['płaski','górzysty'],0)]}]},
+   {id:'g2',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'g2a',q:'Koło Warszawy leży Puszcza {0}.',f:[H(['kampinosk'],'Kampinoska')]},
+     {id:'g2b',q:'Symbolem Kampinoskiego Parku Narodowego jest {0}.',f:[H(['los'],'łoś')]},
+     {id:'g2c',q:'W okolicach {0} rosną sady jabłoniowe.',f:[H(['grojc','grojec'],'Grójca')]},
+     {id:'g2d',kind:'set',q:'Na polach uprawia się {0}, {1} i owies.',f:[T([]),T([])],pool:['zyto','ziemniaki'],sample:'żyto, ziemniaki',exv:['żyto','ziemniaki']}]},
+   {id:'g3',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'g3a',q:'Na Nizinie Mazowieckiej są wysokie góry.',f:[PF(false)]},
+     {id:'g3b',q:'Wisła płynie przez Warszawę.',f:[PF(true)]},
+     {id:'g3c',q:'Krajobraz Niziny Mazowieckiej jest głównie rolniczy.',f:[PF(true)]},
+     {id:'g3d',q:'Fryderyk Chopin urodził się w Żelazowej Woli.',f:[PF(true)]}]},
+   {id:'g4',pl:'Praca z mapą.',ru:'Работа с картой.',items:[
+     open_('g4a','Znajdź w atlasie Warszawę, Wisłę, Bug, Narew i Puszczę Kampinoską.','Найди в атласе Варшаву, Вислу, Буг, Нарев и Кампиноскую пущу.','')]}
+  ]}
+]},
+/* ================= ANGIELSKI ================= */
+{id:'angielski',name:'Angielski',topics:[
+ {id:'sport',title:'Popularne sporty',ru:'Популярные виды спорта',
+  read:'<div class="scroll"><table><tr><th>English</th><th>Po polsku</th><th>По-русски</th></tr><tr><td>football</td><td>piłka nożna</td><td>футбол</td></tr><tr><td>basketball</td><td>koszykówka</td><td>баскетбол</td></tr><tr><td>volleyball</td><td>siatkówka</td><td>волейбол</td></tr><tr><td>tennis</td><td>tenis</td><td>теннис</td></tr><tr><td>table tennis</td><td>tenis stołowy</td><td>настольный теннис</td></tr><tr><td>swimming</td><td>pływanie</td><td>плавание</td></tr><tr><td>cycling</td><td>jazda na rowerze</td><td>велоспорт</td></tr><tr><td>skiing</td><td>narciarstwo</td><td>лыжи</td></tr><tr><td>ice skating</td><td>łyżwiarstwo</td><td>катание на коньках</td></tr><tr><td>running</td><td>bieganie</td><td>бег</td></tr><tr><td>gymnastics</td><td>gimnastyka</td><td>гимнастика</td></tr><tr><td>judo</td><td>judo</td><td>дзюдо</td></tr></table></div><p><b>play</b>: gry z piłką (play football, play tennis). <b>go</b>: sporty z końcówką -ing (go swimming, go skiing). <b>do</b>: pozostałe (do judo, do gymnastics).</p><p class="ru">play с играми с мячом, go со словами на -ing, do с остальными.</p>',
+  tasks:[
+   {id:'e1',pl:'Napisz po angielsku.',ru:'Напиши по-английски.',items:[
+     {id:'e1a',q:'pływanie',f:[T('swimming')]},{id:'e1b',q:'siatkówka',f:[T('volleyball')]},{id:'e1c',q:'jazda na rowerze',f:[T('cycling')]},
+     {id:'e1d',q:'narciarstwo',f:[T('skiing')]},{id:'e1e',q:'tenis stołowy',f:[T(['table tennis','tabletennis'])]}]},
+   {id:'e2',pl:'Play, go czy do?',ru:'Play, go или do?',items:[
+     {id:'e2a',q:'{0} football',f:[C(['play','go','do'],0)]},{id:'e2b',q:'{0} swimming',f:[C(['play','go','do'],1)]},
+     {id:'e2c',q:'{0} judo',f:[C(['play','go','do'],2)]},{id:'e2d',q:'{0} tennis',f:[C(['play','go','do'],0)]},
+     {id:'e2e',q:'{0} skiing',f:[C(['play','go','do'],1)]},{id:'e2f',q:'{0} gymnastics',f:[C(['play','go','do'],2)]}]},
+   {id:'e5',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('e5a','Odpowiedz po angielsku: What is your favourite sport? Can you swim?','Ответь по-английски: какой твой любимый вид спорта? Ты умеешь плавать?','My favourite sport is football. Yes, I can.')]}
+  ]},
+ {id:'comp',title:'Stopniowanie przymiotników po angielsku',ru:'Степени сравнения в английском',
+  read:'<p>Krótkie przymiotniki dostają końcówki <b>-er</b> i <b>-est</b>, a długie słowa <b>more</b> i <b>the most</b>. Słowo „than” znaczy „niż”: Tom is taller than Ben.</p><p class="ru">Короткие прилагательные получают -er и -est, длинные слова more и the most. Than значит «чем».</p><div class="scroll"><table><tr><th>Zasada</th><th>Adjective</th><th>Comparative</th><th>Superlative</th></tr><tr><td>krótki</td><td>tall</td><td>taller</td><td>the tallest</td></tr><tr><td>kończy się na -e</td><td>nice</td><td>nicer</td><td>the nicest</td></tr><tr><td>podwajamy ostatnią literę</td><td>big</td><td>bigger</td><td>the biggest</td></tr><tr><td>kończy się na -y</td><td>happy</td><td>happier</td><td>the happiest</td></tr><tr><td>długi</td><td>interesting</td><td>more interesting</td><td>the most interesting</td></tr><tr><td>nieregularny</td><td>good</td><td>better</td><td>the best</td></tr><tr><td>nieregularny</td><td>bad</td><td>worse</td><td>the worst</td></tr></table></div>',
+  tasks:[
+   {id:'e3',pl:'Wpisz comparative i superlative.',ru:'Впиши сравнительную и превосходную степень.',items:[
+     {id:'e3a',q:'fast',f:[T('faster',{ph:'comparative'}),T(['the fastest','fastest'],{ph:'superlative'})]},
+     {id:'e3b',q:'small',f:[T('smaller',{ph:'comparative'}),T(['the smallest','smallest'],{ph:'superlative'})]},
+     {id:'e3c',q:'hot',f:[T('hotter',{ph:'comparative'}),T(['the hottest','hottest'],{ph:'superlative'})]},
+     {id:'e3d',q:'easy',f:[T('easier',{ph:'comparative'}),T(['the easiest','easiest'],{ph:'superlative'})]},
+     {id:'e3e',q:'expensive',f:[T('more expensive',{ph:'comparative',wide:1}),T(['the most expensive','most expensive'],{ph:'superlative',wide:1})]},
+     {id:'e3f',q:'good',f:[T('better',{ph:'comparative'}),T(['the best','best'],{ph:'superlative'})]}]},
+   {id:'e4',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'e4a',q:'A cheetah is {0} than a dog. <i>(fast)</i>',f:[T('faster')]},
+     {id:'e4b',q:'Football is {0} than golf. <i>(popular)</i>',f:[T('more popular')]},
+     {id:'e4c',q:'Saturday is {0} day of the week. <i>(good)</i>',f:[T('the best')]},
+     {id:'e4d',q:'My bag is {0} than your bag. <i>(heavy)</i>',f:[T('heavier')]},
+     {id:'e4e',q:'Winter is {0} season of the year. <i>(cold)</i>',f:[T('the coldest')]}]},
+   {id:'e6',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('e6a','Napisz dwa zdania, w których porównasz dwa sporty.','Напиши два предложения, в которых сравниваются два вида спорта.','Skiing is more difficult than running. Football is more popular than judo.')]}
+  ]}
+]},
+/* ================= INNE ================= */
+{id:'inne',name:'Muzyka, plastyka, technika, WF',short:'Inne',topics:[
+ {id:'muz',title:'Muzyka: „Do szopy, hej, pasterze”',ru:'Музыка: колядка',
+  read:'<p>„Do szopy, hej, pasterze” to <b>kolęda</b>, czyli pieśń o Bożym Narodzeniu. Kolędy śpiewamy w czasie świąt. W tej kolędzie <b>pasterze</b> idą do szopy, żeby powitać narodzonego Jezusa.</p><p class="ru">Это колядка, рождественская песня. В ней пастухи идут в вертеп, чтобы приветствовать родившегося Иисуса.</p>',
+  tasks:[
+   {id:'m1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'m1a',q:'Kolęda to',f:[C(['taniec ludowy','pieśń o Bożym Narodzeniu','instrument muzyczny'],1)]},
+     {id:'m1b',q:'Kto idzie do szopy w tej kolędzie?',f:[C(['pasterze','rycerze','kupcy'],0)]}]},
+   {id:'m2',pl:'Zadania bez pisania.',ru:'Задания без письма.',items:[
+     open_('m2a','Wymień trzy inne kolędy.','Назови три другие колядки.','na przykład: „Cicha noc”, „Wśród nocnej ciszy”, „Lulajże, Jezuniu”, „Przybieżeli do Betlejem”'),
+     open_('m2b','Zaśpiewaj pierwszą zwrotkę z pamięci i wyklaszcz rytm.','Спой первый куплет по памяти и прохлопай ритм.','')]}
+  ]},
+ {id:'pla',title:'Plastyka: zima, grafika wypukła',ru:'Рисование: выпуклая графика (высокая печать)',
+  read:'<p>Grafika wypukła to odbitka z <b>matrycy</b>, na której farbę nakłada się na miejsca <b>wypukłe</b>. Miejsca wycięte zostają na papierze białe. Przykłady: linoryt, drzeworyt, stempel.</p><p class="ru">Это оттиск с формы (matryca), на которой краску наносят на выпуклые места. Вырезанные места остаются белыми. Odbitka это оттиск на бумаге.</p>',
+  tasks:[
+   {id:'p1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'p1a',q:'Matryca to',f:[C(['forma, z której robi się odbitki','rodzaj farby','pędzel do malowania'],0)]},
+     {id:'p1b',q:'Odbitka to',f:[C(['narzędzie do wycinania','obrazek odbity na papierze','rama obrazu'],1)]},
+     {id:'p1c',q:'Które miejsca matrycy odbijają się na papierze?',f:[C(['wypukłe','wycięte'],0)]}]},
+   {id:'p2',pl:'Zadanie praktyczne.',ru:'Практическое задание.',items:[
+     open_('p2a','Zrób stempel z ziemniaka albo z tektury i odbij zimowy obrazek, na przykład płatek śniegu lub choinkę.','Сделай штамп из картофелины или картона и отпечатай зимнюю картинку, например снежинку или ёлку.','')]}
+  ]},
+ {id:'tech',title:'Technika: projekt odzieży',ru:'Техника: проект одежды',
+  read:'<p>Projekt odzieży to rysunek ubrania z opisem: do czego służy, z jakiego materiału jest zrobione i jakie ma części. Informacje o materiale i praniu są na <b>metce</b>.</p><p class="ru">Проект одежды это рисунок вещи с описанием: для чего она, из какого материала и из каких частей. Сведения о материале и стирке написаны на ярлыке (metka).</p>',
+  tasks:[
+   {id:'t1',pl:'Zadania na kartce.',ru:'Задания на листике.',items:[
+     open_('t1a','Zaprojektuj strój na zimowy spacer: narysuj go i podpisz części (czapka, szalik, kurtka, rękawiczki, buty).','Придумай одежду для зимней прогулки: нарисуй и подпиши части (шапка, шарф, куртка, перчатки, обувь).',''),
+     open_('t1b','Z jakich materiałów zrobisz ten strój? Wybierz: wełna, bawełna, polar. Napisz, dlaczego.','Из каких материалов? Выбери: шерсть, хлопок, флис. Напиши почему.','Na przykład: czapka i szalik z wełny, bo wełna jest ciepła. Bluza z polaru, bo jest lekka i ciepła.'),
+     open_('t1c','Obejrzyj metkę swojej bluzy. Z czego jest zrobiona i w jakiej temperaturze można ją prać?','Посмотри ярлык своей кофты. Из чего она сделана и при какой температуре её можно стирать?','')]}
+  ]},
+ {id:'wf',title:'WF: tenis stołowy',ru:'Физкультура: настольный теннис',
+  read:'<p>W tenisa stołowego gra się <b>rakietką</b> i małą <b>piłeczką</b> na stole z <b>siatką</b>. Seta wygrywa gracz, który pierwszy zdobędzie <b>11 punktów</b> i ma 2 punkty przewagi. Serwujący zmienia się co <b>2 punkty</b>.</p><p class="ru">Партию выигрывает тот, кто первым наберёт 11 очков с разницей в 2 очка. Подающий меняется каждые 2 очка. Serwis это подача.</p>',
+  tasks:[
+   {id:'w1',pl:'Wpisz liczbę.',ru:'Впиши число.',items:[
+     {id:'w1a',q:'Do ilu punktów gra się seta?',f:[N(11)]},
+     {id:'w1b',q:'Co ile punktów zmienia się serwujący?',f:[N(2)]}]},
+   {id:'w2',pl:'Zadanie praktyczne.',ru:'Практическое задание.',items:[
+     open_('w2a','Podbij piłeczkę rakietką 20 razy bez upuszczenia.','Подбей мячик ракеткой 20 раз, не уронив.','')]}
+  ]}
+]}
+];
+
+
+/* ================= ZESTAW 2: te same tematy, nowe przykłady ================= */
+var READ={};SUBJECTS.forEach(function(s){s.topics.forEach(function(tp){READ[tp.id]=tp.read;});});
+var ST3=['równy','wyższy','najwyższy'],RO=['razem','osobno'],PGD=['play','go','do'],ZN=['<','=','>'];
+var SUBJECTS2=[
+{id:'matematyka',name:'Matematyka',topics:[
+ {id:'b-dziel',title:'Dzielenie pisemne',ru:'Письменное деление (столбиком)',read:READ.dziel,tasks:[
+   {id:'bd1',pl:'Oblicz pisemnie na kartce i wpisz wynik.',ru:'Раздели столбиком на листике и впиши ответ.',items:[
+     {id:'bd1a',q:'68 : 4 =',f:[N(17)]},{id:'bd1b',q:'87 : 3 =',f:[N(29)]},{id:'bd1c',q:'365 : 5 =',f:[N(73)]},
+     {id:'bd1d',q:'744 : 6 =',f:[N(124)]},{id:'bd1e',q:'1736 : 4 =',f:[N(434)]},{id:'bd1f',q:'2961 : 7 =',f:[N(423)]}]},
+   {id:'bd2',pl:'Uwaga na zero w wyniku!',ru:'Внимание: в ответе будет ноль в середине.',items:[
+     {id:'bd2a',q:'618 : 6 =',f:[N(103)]},{id:'bd2b',q:'1220 : 4 =',f:[N(305)]},{id:'bd2c',q:'2721 : 3 =',f:[N(907)]}]},
+   {id:'bd3',pl:'Dzielenie z resztą. Wpisz wynik i resztę.',ru:'Деление с остатком. Впиши ответ и остаток (r = reszta).',items:[
+     {id:'bd3a',q:'98 : 5 =',f:[N(19),N(3,{pre:'r'})]},{id:'bd3b',q:'263 : 4 =',f:[N(65),N(3,{pre:'r'})]},{id:'bd3c',q:'700 : 9 =',f:[N(77),N(7,{pre:'r'})]}]},
+   {id:'bd4',pl:'Zadania tekstowe.',ru:'Текстовые задачи.',items:[
+     {id:'bd4a',q:'W 6 pudełkach jest razem 156 kredek, w każdym tyle samo. Ile kredek jest w jednym pudełku?',ru:'В 6 коробках всего 156 карандашей, в каждой поровну. Сколько карандашей в одной коробке?',f:[N(26,{suf:'kredek'})]},
+     {id:'bd4b',q:'Książka ma 392 strony. Ola czyta 8 stron dziennie. Po ilu dniach przeczyta całą książkę?',ru:'В книге 392 страницы. Оля читает 8 страниц в день. За сколько дней она прочитает всю книгу?',f:[N(49,{suf:'dni'})]},
+     {id:'bd4c',q:'Trzeba zapakować 130 jajek. W jednym opakowaniu mieści się 6 jajek. Ile opakowań potrzeba?',ru:'Нужно упаковать 130 яиц. В одну упаковку помещается 6 яиц. Сколько упаковок нужно?',f:[N(22,{suf:'opakowania'})],hint:'130 : 6 = 21 r 4. Dla 4 jajek potrzebne jest jeszcze jedno opakowanie.'}]},
+   {id:'bd5',pl:'Sprawdź mnożeniem, czy wynik jest dobry.',ru:'Проверь умножением, верный ли ответ.',items:[
+     {id:'bd5a',q:'536 : 8 = 67',f:[C(['Dobrze','Źle'],0)]},{id:'bd5b',q:'432 : 6 = 62',f:[C(['Dobrze','Źle'],1)]},
+     {id:'bd5c',q:'Jaki jest dobry wynik? 432 : 6 =',f:[N(72)]}]}
+ ]},
+ {id:'b-ulamki',title:'Ułamki zwykłe i liczby mieszane',ru:'Обыкновенные дроби и смешанные числа',read:READ.ulamki,tasks:[
+   {id:'bu1',pl:'Zaznacz wszystkie ułamki właściwe.',ru:'Отметь все правильные дроби (меньше 1).',items:[
+     {id:'bu1a',kind:'multi',opts:[fr(3,7),fr(8,5),fr(6,6),fr(2,9),fr(11,4),fr(5,12)],plain:['3/7','8/5','6/6','2/9','11/4','5/12'],ans:[0,3,5]}]},
+   {id:'bu2',pl:'Zamień na liczbę mieszaną.',ru:'Преврати в смешанное число. Если дробной части нет, оставь её пустой.',items:[
+     {id:'bu2a',q:fr(7,2)+' =',f:[F(3,1,2)]},{id:'bu2b',q:fr(13,4)+' =',f:[F(3,1,4)]},{id:'bu2c',q:fr(19,5)+' =',f:[F(3,4,5)]},
+     {id:'bu2d',q:fr(23,6)+' =',f:[F(3,5,6)]},{id:'bu2e',q:fr(24,8)+' =',f:[F(3,null,null)]},{id:'bu2f',q:fr(29,9)+' =',f:[F(3,2,9)]}]},
+   {id:'bu3',pl:'Zamień na ułamek niewłaściwy.',ru:'Преврати в неправильную дробь.',items:[
+     {id:'bu3a',q:mx(2,1,3)+' =',f:[F(null,7,3)]},{id:'bu3b',q:mx(1,3,4)+' =',f:[F(null,7,4)]},{id:'bu3c',q:mx(3,2,5)+' =',f:[F(null,17,5)]},
+     {id:'bu3d',q:mx(2,5,6)+' =',f:[F(null,17,6)]},{id:'bu3e',q:mx(4,1,7)+' =',f:[F(null,29,7)]}]},
+   {id:'bu4',pl:'Wybierz znak: <, = lub >.',ru:'Выбери знак.',items:[
+     {id:'bu4a',q:fr(8,8)+' {0} 1',f:[C(ZN,1)]},{id:'bu4b',q:fr(5,3)+' {0} 1',f:[C(ZN,2)]},
+     {id:'bu4c',q:fr(11,4)+' {0} 3',f:[C(ZN,0)]},{id:'bu4d',q:mx(2,1,4)+' {0} '+fr(9,4),f:[C(ZN,1)]}]},
+   {id:'bu5',pl:'Zadania tekstowe.',ru:'Текстовые задачи.',items:[
+     {id:'bu5a',q:'Każdy tort pokrojono na 6 kawałków. Goście zjedli 7 kawałków. Ile tortów zjedli? Wpisz liczbę mieszaną.',ru:'Каждый торт разрезали на 6 кусков. Гости съели 7 кусков. Сколько тортов они съели? Впиши смешанное число.',f:[F(1,1,6,{suf:'tortu'})]},
+     {id:'bu5b',q:'Ania biega codziennie '+fr(3,4)+' km. Ile kilometrów przebiegnie w 5 dni?',ru:'Аня каждый день пробегает 3/4 км. Сколько километров она пробежит за 5 дней?',f:[F(3,3,4,{suf:'km'})]},
+     {id:'bu5c',q:'Czekolada ma 10 kostek. Zostało '+mx(1,3,10)+' czekolady. Ile kostek zostało?',ru:'В шоколадке 10 долек. Осталось 1 3/10 шоколадки. Сколько долек осталось?',f:[N(13,{suf:'kostek'})]}]},
+   {id:'bu6',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('bu6a','Narysuj '+mx(1,2,3)+' jako prostokąty podzielone na 3 równe części.','Нарисуй 1 2/3 в виде прямоугольников, разделённых на 3 равные части.','Jeden cały prostokąt i dwie z trzech części drugiego prostokąta.')]}
+ ]}
+]},
+{id:'polski',name:'Polski',topics:[
+ {id:'b-stop',title:'Stopniowanie przymiotników',ru:'Степени сравнения прилагательных',read:READ.stop,tasks:[
+   {id:'bs1',pl:'Wpisz stopień wyższy i najwyższy.',ru:'Впиши сравнительную и превосходную степень.',items:[
+     {id:'bs1a',q:'młody',f:[P('młodszy',{ph:'wyższy'}),P('najmłodszy',{ph:'najwyższy'})]},
+     {id:'bs1b',q:'ciepły',f:[P('cieplejszy',{ph:'wyższy'}),P('najcieplejszy',{ph:'najwyższy'})]},
+     {id:'bs1c',q:'długi',f:[P('dłuższy',{ph:'wyższy'}),P('najdłuższy',{ph:'najwyższy'})]},
+     {id:'bs1d',q:'prosty',f:[P('prostszy',{ph:'wyższy'}),P('najprostszy',{ph:'najwyższy'})]},
+     {id:'bs1e',q:'mądry',f:[P('mądrzejszy',{ph:'wyższy'}),P('najmądrzejszy',{ph:'najwyższy'})]}]},
+   {id:'bs2',pl:'Stopniuj opisowo: bardziej, najbardziej.',ru:'Образуй степени со словами bardziej и najbardziej.',items:[
+     {id:'bs2a',q:'zajęty',f:[P('bardziej zajęty',{ph:'wyższy',wide:1}),P('najbardziej zajęty',{ph:'najwyższy',wide:1})]},
+     {id:'bs2b',q:'chory',f:[P('bardziej chory',{ph:'wyższy',wide:1}),P('najbardziej chory',{ph:'najwyższy',wide:1})]},
+     {id:'bs2c',q:'znany',f:[P('bardziej znany',{ph:'wyższy',wide:1}),P('najbardziej znany',{ph:'najwyższy',wide:1})]}]},
+   {id:'bs3',pl:'Wpisz przymiotnik w dobrym stopniu.',ru:'Впиши прилагательное в нужной степени.',items:[
+     {id:'bs3a',q:'Ten film jest {0} niż tamten. <i>(dobry)</i>',f:[P('lepszy')]},
+     {id:'bs3b',q:'To {0} pokój w naszym domu. <i>(mały)</i>',f:[P('najmniejszy')]},
+     {id:'bs3c',q:'Kasia ma {0} plecak niż Tomek. <i>(duży)</i>',f:[P('większy')]},
+     {id:'bs3d',q:'To był {0} dzień w tym tygodniu. <i>(zły)</i>',f:[P('najgorszy')]}]},
+   {id:'bs4',pl:'Jaki to stopień?',ru:'Какая это степень?',items:[
+     {id:'bs4a',q:'lepszy',f:[C(ST3,1)]},{id:'bs4b',q:'najmilszy',f:[C(ST3,2)]},{id:'bs4c',q:'zielony',f:[C(ST3,0)]},
+     {id:'bs4d',q:'najbardziej znany',f:[C(ST3,2)]},{id:'bs4e',q:'krótszy',f:[C(ST3,1)]}]},
+   {id:'bs5',pl:'Zaznacz przymiotniki, których nie stopniujemy.',ru:'Отметь прилагательные, у которых нет степеней сравнения.',items:[
+     {id:'bs5a',kind:'multi',opts:['żelazny','ładny','dzisiejszy','głośny','szklany'],ans:[0,2,4]}]}
+ ]},
+ {id:'b-nie',title:'Pisownia „nie” z liczebnikiem',ru:'Правописание «nie» с числительными',read:READ.nie,tasks:[
+   {id:'bn1',pl:'Razem czy osobno?',ru:'Слитно (razem) или раздельно (osobno)?',items:[
+     {id:'bn1a',q:'(nie)trzy',f:[C(RO,1)]},{id:'bn1b',q:'(nie)mało',f:[C(RO,0)]},{id:'bn1c',q:'(nie)drugi',f:[C(RO,1)]},
+     {id:'bn1d',q:'(nie)wielu',f:[C(RO,0)]},{id:'bn1e',q:'(nie)dziesięć',f:[C(RO,1)]},{id:'bn1f',q:'(nie)wiele',f:[C(RO,0)]},
+     {id:'bn1g',q:'(nie)pięcioro',f:[C(RO,1)]}]},
+   {id:'bn2',pl:'Wpisz wyraz z nawiasu razem albo osobno.',ru:'Впиши слово из скобок слитно или раздельно.',items:[
+     {id:'bn2a',q:'Na boisku było {0} dzieci. <i>(nie)wiele</i>',f:[P('niewiele')]},
+     {id:'bn2b',q:'To {0}, lecz trzeci dzwonek. <i>(nie)drugi</i>',f:[P('nie drugi')]},
+     {id:'bn2c',q:'{0} kibic czekał na ten mecz. <i>(nie)jeden</i>',f:[P('niejeden')]},
+     {id:'bn2d',q:'Zjadłem {0}, ale dwa jabłka. <i>(nie)trzy</i>',f:[P('nie trzy')]},
+     {id:'bn2e',q:'W sali siedziało {0} uczniów. <i>(nie)wielu</i>',f:[P('niewielu')]},
+     {id:'bn2f',q:'Tomek ma {0} książek o kosmosie. <i>(nie)mało</i>',f:[P('niemało')]}]},
+   {id:'bn3',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('bn3a','Ułóż dwa zdania: jedno ze słowem „niemało”, drugie z „nie trzeci”.','Составь два предложения: одно со словом «niemało», второе с «nie trzeci».','Mam dziś niemało pracy. To nie trzeci, ale czwarty dom na tej ulicy.')]}
+ ]},
+ {id:'b-sienk',title:'Henryk Sienkiewicz, autor „Janka Muzykanta”',ru:'Автор «Янко-музыканта»',read:READ.sienk,tasks:[
+   {id:'bh1',pl:'Odpowiedz na pytania.',ru:'Ответь на вопросы.',items:[
+     {id:'bh1a',q:'W którym roku urodził się Henryk Sienkiewicz?',f:[N(1846)]},
+     {id:'bh1b',q:'Jaką nagrodę dostał w 1905 roku? Nagrodę',f:[H(['nobl'],'Nobla')]},
+     {id:'bh1c',q:'W jakim kraju zmarł?',f:[C(['we Francji','w Szwajcarii','w Polsce'],1)]},
+     {id:'bh1d',q:'Który pisarz podpisywał się „Litwos”?',f:[H(['sienkiewicz'],'Henryk Sienkiewicz',{wide:1})]}]},
+   {id:'bh2',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'bh2a',q:'„Krzyżacy” to powieść historyczna.',f:[PF(true)]},
+     {id:'bh2b',q:'Sienkiewicz dostał Nagrodę Nobla w 1925 roku.',f:[PF(false)]},
+     {id:'bh2c',q:'„Janko Muzykant” opowiada o chłopcu ze wsi.',f:[PF(true)]},
+     {id:'bh2d',q:'Nowela to bardzo długi utwór z wieloma wątkami.',f:[PF(false)]}]},
+   {id:'bh3',pl:'Który utwór napisał Henryk Sienkiewicz?',ru:'Какое произведение написал Сенкевич?',items:[
+     {id:'bh3a',q:'Wybierz:',f:[C(['„Latarnik”','„Pan Tadeusz”','„Lalka”'],0)]},
+     {id:'bh3b',q:'Wybierz:',f:[C(['„Balladyna”','„Quo vadis”','„Zemsta”'],1)]},
+     {id:'bh3c',q:'Wybierz:',f:[C(['„Kamizelka”','„Świtezianka”','„Potop”'],2)]}]},
+   {id:'bh4',pl:'O Janku.',ru:'О Янко.',items:[
+     {id:'bh4a',q:'Na jakim instrumencie chciał grać Janko? Na',f:[H(['skrzypc'],'skrzypcach')]},
+     {id:'bh4b',q:'Gdzie mieszkał Janko?',f:[C(['w wielkim mieście','na wsi','nad morzem'],1)]}]}
+ ]}
+]},
+{id:'historia',name:'Historia',topics:[
+ {id:'b-chrz',title:'Początki chrześcijaństwa',ru:'Начало христианства',read:READ.chrz,tasks:[
+   {id:'bc1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'bc1a',q:'Do jakiego państwa należała Palestyna w czasach Jezusa?',f:[C(['do Cesarstwa Rzymskiego','do Egiptu','do Persji'],0)]},
+     {id:'bc1b',q:'W jakim mieście ukrzyżowano Jezusa?',f:[C(['w Rzymie','w Nazarecie','w Jerozolimie'],2)]},
+     {id:'bc1c',q:'Co głosił Jezus?',f:[C(['miłość do Boga i do ludzi','walkę z Rzymianami','posłuszeństwo cesarzowi'],0)]},
+     {id:'bc1d',q:'W kogo wierzyli chrześcijanie?',f:[C(['w wielu bogów','w jednego Boga','w cesarza'],1)]},
+     {id:'bc1e',q:'Kto wydał edykt mediolański?',f:[C(['Teodozjusz Wielki','Paweł z Tarsu','Konstantyn Wielki'],2)]}]},
+   {id:'bc2',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'bc2a',q:'Uczniowie Jezusa to {0}.',f:[H(['apostol'],'apostołowie')]},
+     {id:'bc2b',q:'Edykt mediolański wydano w {0} roku.',f:[N(313)]},
+     {id:'bc2c',q:'Chrześcijaństwo stało się religią panującą za cesarza {0} Wielkiego.',f:[H(['teodozjusz'],'Teodozjusza')]},
+     {id:'bc2d',q:'Jezus pochodził z {0}.',f:[H(['nazaret'],'Nazaretu')]},
+     {id:'bc2e',q:'Karanie ludzi za ich wiarę to {0}.',f:[H(['przesladowan'],'prześladowania',{wide:1})]}]},
+   {id:'bc3',pl:'Połącz pojęcie z opisem.',ru:'Соедини понятие с описанием.',items:(function(){var o=['święta księga chrześcijan','uczeń Jezusa, który głosił jego nauki','prawo z 313 roku, które dało chrześcijanom wolność wiary','znak pierwszych chrześcijan'];return [
+     {id:'bc3a',q:'apostoł',f:[S(o,1)]},{id:'bc3b',q:'Biblia',f:[S(o,0)]},{id:'bc3c',q:'ryba',f:[S(o,3)]},{id:'bc3d',q:'edykt mediolański',f:[S(o,2)]}];})()},
+   {id:'bc4',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'bc4a',q:'Chrześcijaństwo powstało w IV wieku n.e.',f:[PF(false)]},
+     {id:'bc4b',q:'Rzymianie prześladowali chrześcijan.',f:[PF(true)]},
+     {id:'bc4c',q:'Biblia składa się ze Starego i Nowego Testamentu.',f:[PF(true)]},
+     {id:'bc4d',q:'Po edykcie mediolańskim chrześcijanie musieli się ukrywać.',f:[PF(false)]}]}
+ ]}
+]},
+{id:'geografia',name:'Geografia',topics:[
+ {id:'b-maz',title:'Krajobraz Niziny Mazowieckiej',ru:'Ландшафт Мазовецкой низменности',read:READ.maz,tasks:[
+   {id:'bg1',pl:'Odpowiedz na pytania.',ru:'Ответь на вопросы.',items:[
+     {id:'bg1a',q:'Która rzeka jest najdłuższa w Polsce?',f:[H(['wisl'],'Wisła')]},
+     {id:'bg1b',q:'Jak nazywa się stolica Polski?',f:[H(['warszaw'],'Warszawa')]},
+     {id:'bg1c',q:'Co zajmuje większość Niziny Mazowieckiej?',f:[C(['lasy','pola uprawne','jeziora'],1)]},
+     {id:'bg1d',q:'Jakie są tam gleby?',f:[C(['bardzo urodzajne','mało urodzajne'],1)]}]},
+   {id:'bg2',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'bg2a',q:'Do Wisły wpadają Narew, {0} i Pilica.',f:[H(['bug'],'Bug')]},
+     {id:'bg2b',q:'Fryderyk Chopin urodził się w {0} Woli.',f:[H(['zelazow'],'Żelazowej')]},
+     {id:'bg2c',q:'Puszczę Kampinoską chroni Kampinoski Park {0}.',f:[H(['narodow'],'Narodowy')]},
+     {id:'bg2d',q:'W okolicach Grójca rosną sady {0}.',f:[H(['jablon'],'jabłoniowe')]}]},
+   {id:'bg3',pl:'Prawda czy fałsz?',ru:'Правда или неправда?',items:[
+     {id:'bg3a',q:'Warszawa leży nad Wisłą.',f:[PF(true)]},
+     {id:'bg3b',q:'Symbolem Kampinoskiego Parku Narodowego jest żubr.',f:[PF(false)]},
+     {id:'bg3c',q:'Nizina Mazowiecka leży nad morzem.',f:[PF(false)]},
+     {id:'bg3d',q:'Na Nizinie Mazowieckiej uprawia się żyto i ziemniaki.',f:[PF(true)]}]},
+   {id:'bg4',pl:'Połącz miejsce z opisem.',ru:'Соедини место с описанием.',items:(function(){var o=['stolica Polski','miejsce urodzenia Chopina','wielki las koło Warszawy','okolica z sadami jabłoniowymi'];return [
+     {id:'bg4a',q:'Puszcza Kampinoska',f:[S(o,2)]},{id:'bg4b',q:'Grójec',f:[S(o,3)]},{id:'bg4c',q:'Warszawa',f:[S(o,0)]},{id:'bg4d',q:'Żelazowa Wola',f:[S(o,1)]}];})()}
+ ]}
+]},
+{id:'angielski',name:'Angielski',topics:[
+ {id:'b-sport',title:'Popularne sporty',ru:'Популярные виды спорта',read:READ.sport,tasks:[
+   {id:'be1',pl:'Napisz po angielsku.',ru:'Напиши по-английски.',items:[
+     {id:'be1a',q:'koszykówka',f:[T('basketball')]},{id:'be1b',q:'bieganie',f:[T('running')]},{id:'be1c',q:'łyżwiarstwo',f:[T(['ice skating','ice-skating','iceskating'])]},
+     {id:'be1d',q:'piłka nożna',f:[T(['football','soccer'])]},{id:'be1e',q:'gimnastyka',f:[T('gymnastics')]}]},
+   {id:'be2',pl:'Play, go czy do?',ru:'Play, go или do?',items:[
+     {id:'be2a',q:'{0} basketball',f:[C(PGD,0)]},{id:'be2b',q:'{0} running',f:[C(PGD,1)]},{id:'be2c',q:'{0} gymnastics',f:[C(PGD,2)]},
+     {id:'be2d',q:'{0} cycling',f:[C(PGD,1)]},{id:'be2e',q:'{0} volleyball',f:[C(PGD,0)]},{id:'be2f',q:'{0} ice skating',f:[C(PGD,1)]}]},
+   {id:'be5',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('be5a','Odpowiedz po angielsku: What sports do you play? Do you go swimming?','Ответь по-английски: в какие спортивные игры ты играешь? Ты ходишь плавать?','I play football and table tennis. Yes, I do. / No, I don’t.')]}
+ ]},
+ {id:'b-comp',title:'Stopniowanie przymiotników po angielsku',ru:'Степени сравнения в английском',read:READ.comp,tasks:[
+   {id:'be3',pl:'Wpisz comparative i superlative.',ru:'Впиши сравнительную и превосходную степень.',items:[
+     {id:'be3a',q:'tall',f:[T('taller',{ph:'comparative'}),T(['the tallest','tallest'],{ph:'superlative'})]},
+     {id:'be3b',q:'big',f:[T('bigger',{ph:'comparative'}),T(['the biggest','biggest'],{ph:'superlative'})]},
+     {id:'be3c',q:'happy',f:[T('happier',{ph:'comparative'}),T(['the happiest','happiest'],{ph:'superlative'})]},
+     {id:'be3d',q:'nice',f:[T('nicer',{ph:'comparative'}),T(['the nicest','nicest'],{ph:'superlative'})]},
+     {id:'be3e',q:'interesting',f:[T('more interesting',{ph:'comparative',wide:1}),T(['the most interesting','most interesting'],{ph:'superlative',wide:1})]},
+     {id:'be3f',q:'bad',f:[T('worse',{ph:'comparative'}),T(['the worst','worst'],{ph:'superlative'})]}]},
+   {id:'be4',pl:'Uzupełnij zdania.',ru:'Допиши предложения.',items:[
+     {id:'be4a',q:'An elephant is {0} than a horse. <i>(big)</i>',f:[T('bigger')]},
+     {id:'be4b',q:'Tennis is {0} than chess. <i>(exciting)</i>',f:[T('more exciting')]},
+     {id:'be4c',q:'Monday is {0} day of the week. <i>(bad)</i>',f:[T('the worst')]},
+     {id:'be4d',q:'This test is {0} than the last one. <i>(easy)</i>',f:[T('easier')]},
+     {id:'be4e',q:'Tom is {0} boy in the class. <i>(tall)</i>',f:[T('the tallest')]}]},
+   {id:'be6',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('be6a','Napisz dwa zdania o swojej rodzinie. Użyj słowa „than”.','Напиши два предложения о своей семье. Используй слово than.','My dad is taller than my mum. My brother is younger than me.')]}
+ ]}
+]},
+{id:'inne',name:'Muzyka, plastyka, technika, WF',short:'Inne',topics:[
+ {id:'b-muz',title:'Muzyka: „Do szopy, hej, pasterze”',ru:'Музыка: колядка',read:READ.muz,tasks:[
+   {id:'bm1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'bm1a',q:'Kiedy śpiewamy kolędy?',f:[C(['w czasie Bożego Narodzenia','w czasie Wielkanocy','w wakacje'],0)]},
+     {id:'bm1b',q:'Do kogo idą pasterze w tej kolędzie?',f:[C(['do króla','do narodzonego Jezusa','do miasta'],1)]}]},
+   {id:'bm2',pl:'Zadanie bez pisania.',ru:'Задание без письма.',items:[
+     open_('bm2a','Zaśpiewaj kolędę razem z kimś z rodziny.','Спой колядку вместе с кем-то из семьи.','')]}
+ ]},
+ {id:'b-pla',title:'Plastyka: zima, grafika wypukła',ru:'Рисование: выпуклая графика (высокая печать)',read:READ.pla,tasks:[
+   {id:'bp1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'bp1a',q:'Co jest grafiką wypukłą?',f:[C(['linoryt','akwarela','rzeźba'],0)]},
+     {id:'bp1b',q:'Miejsca wycięte w matrycy zostają na papierze',f:[C(['czarne','białe'],1)]},
+     {id:'bp1c',q:'Stempel z ziemniaka to przykład',f:[C(['grafiki wypukłej','malarstwa olejnego'],0)]}]},
+   {id:'bp2',pl:'Zadanie praktyczne.',ru:'Практическое задание.',items:[
+     open_('bp2a','Odbij stemplem ramkę dookoła zimowej kartki.','Отпечатай штампом рамку вокруг зимней открытки.','')]}
+ ]},
+ {id:'b-tech',title:'Technika: projekt odzieży',ru:'Техника: проект одежды',read:READ.tech,tasks:[
+   {id:'bt1',pl:'Wybierz dobrą odpowiedź.',ru:'Выбери правильный ответ.',items:[
+     {id:'bt1a',q:'Gdzie jest informacja, jak prać ubranie?',f:[C(['na metce','na guziku','w kieszeni'],0)]},
+     {id:'bt1b',q:'Który materiał jest najcieplejszy na zimę?',f:[C(['bawełna','wełna','len'],1)]}]},
+   {id:'bt2',pl:'Zadanie na kartce.',ru:'Задание на листике.',items:[
+     open_('bt2a','Narysuj projekt zimowej czapki i napisz, z czego jest zrobiona.','Нарисуй проект зимней шапки и напиши, из чего она сделана.','')]}
+ ]},
+ {id:'b-wf',title:'WF: tenis stołowy',ru:'Физкультура: настольный теннис',read:READ.wf,tasks:[
+   {id:'bw1',pl:'Odpowiedz na pytania.',ru:'Ответь на вопросы.',items:[
+     {id:'bw1a',q:'Ile punktów przewagi trzeba mieć, żeby wygrać seta?',f:[N(2)]},
+     {id:'bw1b',q:'Czym odbija się piłeczkę?',f:[H(['rakietk'],'rakietką')]},
+     {id:'bw1c',q:'Co dzieli stół na dwie połowy?',f:[H(['siatk'],'siatka')]}]},
+   {id:'bw2',pl:'Zadanie praktyczne.',ru:'Практическое задание.',items:[
+     open_('bw2a','Odbij piłeczkę o ścianę 15 razy z rzędu.','Отбей мячик от стены 15 раз подряд.','')]}
+ ]}
+]}
+];
+/* Nowy zestaw: dopisz tablicę SUBJECTS3 jak wyżej (własne id zadań!) i dodaj ją do SETS. */
+var SETS=[
+ {id:'z1',name:'Zestaw 1',sub:'7–9 grudnia',ru:'Набор 1',subjects:SUBJECTS},
+ {id:'z2',name:'Zestaw 2',sub:'nowe przykłady',ru:'Набор 2: те же темы, новые примеры',subjects:SUBJECTS2}
+];
+var ALLSUBJ=[];SETS.forEach(function(z){ALLSUBJ=ALLSUBJ.concat(z.subjects);});
+
+/* ---------- checking ---------- */
+function fold(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L');}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/[„”“"'’.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function evalField(f,v){
+  if(f.t==='num'){var x=String(v==null?'':v).trim();if(!x)return 'empty';var runs=x.replace(/(\d)\s+(?=\d)/g,'$1').match(/\d+/g)||[];return (runs.length===1&&String(+runs[0])===String(f.ans))?'ok':'bad';}
+  if(f.t==='frac'){v=v||{};var g=function(k){return String(v[k]==null?'':v[k]).trim();};var w=g('w'),n=g('n'),d=g('d');
+    if(!w&&!n&&!d)return 'empty';
+    var iw=w===''?0:+w,inn=n===''?null:+n,idd=d===''?null:+d;
+    if(f.n==null)return (iw===f.w&&(inn===null||inn===0))?'ok':'bad';
+    return ((f.w==null?iw===0:iw===f.w)&&inn===f.n&&idd===f.d)?'ok':'bad';}
+  if(f.t==='choice'||f.t==='select'){if(v===undefined||v===null||v==='')return 'empty';return +v===f.ans?'ok':'bad';}
+  var t=norm(v);if(!t)return 'empty';
+  if(f.has){var ft=fold(t);return f.has.some(function(h){return ft.indexOf(h)>=0;})?'ok':'bad';}
+  if(f.ans.some(function(a){return norm(a)===t;}))return 'ok';
+  if(f.ans.some(function(a){return fold(norm(a))===fold(t);}))return f.strict?'almost':'ok';
+  return 'bad';
+}
+function evalItem(it,v){
+  v=v||[];
+  if(it.kind==='multi'){var sel=v[0]||[];if(!sel.length)return 'empty';return it.ans.slice().sort().join()===sel.slice().sort().join()?'ok':'bad';}
+  if(it.kind==='set'){var xs=it.f.map(function(f,i){return fold(norm(v[i]));});
+    var filled=xs.filter(Boolean).length;if(!filled)return 'empty';if(filled<xs.length)return 'partial';
+    var idx=xs.map(function(x){for(var k=0;k<it.pool.length;k++){if(x===it.pool[k]||x.indexOf(it.pool[k])>=0)return k;}return -1;});
+    if(idx.indexOf(-1)>=0)return 'bad';
+    return idx.filter(function(k,i){return idx.indexOf(k)===i;}).length===idx.length?'ok':'bad';}
+  var rs=it.f.map(function(f,i){return evalField(f,v[i]);});
+  var empties=rs.filter(function(r){return r==='empty';}).length;
+  if(empties===rs.length)return 'empty';if(empties)return 'partial';
+  if(rs.indexOf('bad')>=0)return 'bad';if(rs.indexOf('almost')>=0)return 'almost';return 'ok';
+}
+function fieldAnswer(f){
+  if(f.t==='num')return f.ans;
+  if(f.t==='frac')return (f.w!=null?f.w:'')+(f.n!=null?(f.w!=null?' ':'')+f.n+'/'+f.d:'');
+  if(f.t==='choice'||f.t==='select')return f.opts[f.ans];
+  return f.ex||f.ans[0];
+}
+function answerText(it){
+  if(it.kind==='multi')return it.ans.map(function(k){return (it.plain||it.opts)[k];}).join(', ');
+  if(it.kind==='set')return it.sample;
+  return it.f.map(function(f){return (f.pre?f.pre+' ':'')+fieldAnswer(f);}).join(it.f.length>1&&it.f[1].pre?' ':' · ');
+}
+function allItems(list){var out=[];list.forEach(function(s){s.topics.forEach(function(tp){tp.tasks.forEach(function(t){t.items.forEach(function(it){out.push(it);});});});});return out;}
+function stats(items,st){
+  var r={total:items.length,checked:0,firstOk:0,errors:0,solved:0};
+  items.forEach(function(it){var s=st[it.id];if(!s)return;if(s.f){r.checked++;if(s.f==='ok')r.firstOk++;else r.errors++;}if(s.s==='ok')r.solved++;});
+  r.pct=r.checked?Math.round(r.errors/r.checked*100):null;return r;
+}
+if(typeof module!=='undefined')module.exports={SUBJECTS:SUBJECTS,SETS:SETS,ALLSUBJ:ALLSUBJ,evalItem:evalItem,evalField:evalField,fieldAnswer:fieldAnswer,answerText:answerText,allItems:allItems,stats:stats};
+</script>
+
+<script>
+(function(){
+var KEY='powtorka-kl5-2026-12-07-v1';
+var st={},ui={ru:true};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);st=o.st||{};ui=Object.assign(ui,o.ui||{});}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({st:st,ui:ui}));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var ITEM={},TASK={};
+ALLSUBJ.forEach(function(s){s.topics.forEach(function(tp){tp.tasks.forEach(function(t){TASK[t.id]=t;t.items.forEach(function(it){ITEM[it.id]=it;});});});});
+function setById(id){return SETS.filter(function(z){return z.id===id;})[0];}
+function route(){
+  var h=(location.hash||'').replace('#',''),m=h.match(/^(z\d+)-([a-z]+)$/),set=null,tab=null;
+  if(m){set=setById(m[1]);if(set&&set.subjects.some(function(x){return x.id===m[2];}))tab=m[2];}
+  if(!set)set=setById(ui.set)||SETS[SETS.length-1];
+  if(h==='wyniki')tab='wyniki';
+  if(!tab)tab=set.subjects[0].id;
+  return {set:set,tab:tab};
+}
+function sev(p){return p==null?'':(p<=20?'good':(p<=50?'warn':'bad'));}
+function pill(p){return '<span class="pill '+sev(p)+'">'+(p==null?'–':p+'%')+'</span>';}
+
+/* ----- rendering fields ----- */
+function fieldHTML(it,i,locked){
+  var f=it.f[i],s=st[it.id]||{},v=(s.v||[])[i],dis=locked?' disabled':'',d='data-it="'+it.id+'" data-f="'+i+'"',id='f-'+it.id+'-'+i,h='';
+  if(f.pre)h+='<span class="pre">'+f.pre+'</span>';
+  if(f.t==='num'){h+='<input id="'+id+'" class="in num" inputmode="numeric" autocomplete="off" aria-label="odpowiedź" '+d+' value="'+esc(v)+'"'+dis+'>';}
+  else if(f.t==='frac'){v=v||{};h+='<span class="fin">';
+    if(f.w!=null)h+='<input id="'+id+'-w" class="in" inputmode="numeric" autocomplete="off" aria-label="całości" '+d+' data-p="w" value="'+esc(v.w)+'"'+dis+'>';
+    h+='<span class="stack"><input id="'+id+'-n" class="in" inputmode="numeric" autocomplete="off" aria-label="licznik" '+d+' data-p="n" value="'+esc(v.n)+'"'+dis+'><hr><input id="'+id+'-d" class="in" inputmode="numeric" autocomplete="off" aria-label="mianownik" '+d+' data-p="d" value="'+esc(v.d)+'"'+dis+'></span></span>';}
+  else if(f.t==='choice'){h+='<span class="seg" role="group">'+f.opts.map(function(o,k){var on=(v!==undefined&&v!==null&&v!==''&&+v===k);return '<button type="button" id="'+id+'-'+k+'" class="segb'+(on?' on':'')+'" aria-pressed="'+on+'" '+d+' data-k="'+k+'"'+dis+'>'+esc(o)+'</button>';}).join('')+'</span>';}
+  else if(f.t==='select'){h+='<select id="'+id+'" class="in" aria-label="wybierz" '+d+dis+'><option value="">wybierz…</option>'+f.opts.map(function(o,k){return '<option value="'+k+'"'+((v!==undefined&&v!==''&&+v===k)?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';}
+  else{h+='<input id="'+id+'" class="in '+(f.wide?'wide':'txt')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="odpowiedź" placeholder="'+esc(f.ph||'')+'" '+d+' value="'+esc(v)+'"'+dis+'>';}
+  if(f.suf)h+='<span class="suf">'+f.suf+'</span>';
+  return h;
+}
+function itemHTML(it){
+  var s=st[it.id]||{},locked=s.s==='ok',h='<div class="item '+(s.s||'')+(JUST[it.id]?' just':'')+'" id="i-'+it.id+'">';
+  if(it.kind==='open'){
+    h+='<div class="q"><span class="lab">'+it.q+'</span></div>'+(it.ru?'<p class="ru">'+it.ru+'</p>':'');
+    if(it.sample){h+=s.shown?'<p class="sample"><b>Przykład:</b> '+it.sample+'</p>':'<div><button type="button" class="link" data-show="'+it.id+'">Przykład dla rodzica</button> <span class="ru">образец для родителя</span></div>';}
+    h+='<div class="q"><span class="seg" role="group"><button type="button" class="segb'+(s.s==='ok'?' on':'')+'" aria-pressed="'+(s.s==='ok')+'" data-self="'+it.id+'" data-r="ok">Mam dobrze</button><button type="button" class="segb'+(s.s==='bad'?' on':'')+'" aria-pressed="'+(s.s==='bad')+'" data-self="'+it.id+'" data-r="bad">Mam błąd</button></span><span class="ru">оцени сам или с родителем</span></div>';
+    return h+'</div>';
+  }
+  if(it.kind==='multi'){
+    var sel=(s.v||[])[0]||[];
+    h+='<div class="q"><span class="seg" role="group">'+it.opts.map(function(o,k){var on=sel.indexOf(k)>=0;return '<button type="button" id="f-'+it.id+'-m'+k+'" class="segb'+(on?' on':'')+'" aria-pressed="'+on+'" data-it="'+it.id+'" data-m="'+k+'"'+(locked?' disabled':'')+'>'+o+'</button>';}).join('')+'</span></div>';
+  }else{
+    var used={},q=String(it.q||'').replace(/\{(\d)\}/g,function(m,k){used[k]=1;return '</span>'+fieldHTML(it,+k,locked)+'<span class="lab">';});
+    h+='<div class="q"><span class="lab">'+q+'</span>'+it.f.map(function(f,i){return used[i]?'':fieldHTML(it,i,locked);}).join('')+'</div>';
+    if(it.ru)h+='<p class="ru">'+it.ru+'</p>';
+  }
+  if(s.s==='ok'){h+='<div class="fb">✓ Dobrze!'+(it.hint?' <span class="ans">'+it.hint+'</span>':'')+'</div>';}
+  else if(s.s==='bad'){h+='<div class="fb">✗ Źle. Popraw i sprawdź jeszcze raz.';
+    if((s.n||0)>=2)h+=' <span class="ans">Otwórz „Przeczytaj” na górze tematu. <span class="ru">Открой «Przeczytaj» в начале темы.</span></span>';
+    h+='</div>';}
+  if(s.msg){h+='<div class="msg">'+s.msg+'</div>';}
+  return h+'</div>';
+}
+function taskHTML(t,no){
+  var checkable=t.items.some(function(it){return it.kind!=='open';});
+  return '<article class="task" id="t-'+t.id+'"><h3><span class="no">'+no+'</span><span>'+t.pl+'</span></h3><p class="ru">'+t.ru+'</p><div class="items">'+t.items.map(itemHTML).join('')+'</div>'+
+    (checkable?'<div class="actions"><button type="button" class="check" data-task="'+t.id+'">Sprawdź</button><span class="msg" id="msg-'+t.id+'" aria-live="polite"></span></div>':'')+'</article>';
+}
+function topicItems(tp){var o=[];tp.tasks.forEach(function(t){t.items.forEach(function(it){o.push(it);});});return o;}
+function tstat(tp){var r=stats(topicItems(tp),st);if(r.total&&r.solved===r.total)return '<span class="done">'+ICON.star+'Temat zaliczony</span> błędy '+pill(r.pct);return r.checked+' z '+r.total+' · błędy '+pill(r.pct);}
+function subjectHTML(sub){
+  return sub.topics.map(function(tp){
+    return '<section class="topic" id="tp-'+tp.id+'"><header><h2>'+tp.title+'<small>'+tp.ru+'</small></h2><span class="tstat" id="ts-'+tp.id+'">'+tstat(tp)+'</span></header>'+
+      '<details class="read"><summary>Nie wiesz? Przeczytaj <span class="ru">(объяснение)</span></summary><div class="rb">'+tp.read+'</div></details>'+
+      tp.tasks.map(function(t,i){return taskHTML(t,i+1);}).join('')+'</section>';
+  }).join('');
+}
+function miniBar(r){var g=r.total?r.firstOk/r.total*100:0,b=r.total?r.errors/r.total*100:0;return '<span class="mini"><i class="g" style="width:'+g+'%"></i><i class="b" style="width:'+b+'%"></i></span>';}
+function resRow(cls,name,r){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+name+'</td><td>'+r.checked+' z '+r.total+'</td><td>'+r.firstOk+'</td><td>'+pill(r.pct)+'</td><td>'+miniBar(r)+'</td></tr>';}
+function resultsHTML(){
+  var h='<section class="topic"><header><h2>Wyniki<small>Результаты: общий итог, по наборам, предметам и темам</small></h2></header><div class="scroll"><table class="res"><thead><tr><th>Temat <span class="ru">тема</span></th><th>Sprawdzone <span class="ru">проверено</span></th><th>Dobrze <span class="ru">верно сразу</span></th><th>Błędy <span class="ru">ошибки</span></th><th></th></tr></thead><tbody>';
+  h+=resRow('all','Razem, wszystkie zestawy <span class="ru">всего по всем наборам</span>',stats(allItems(ALLSUBJ),st));
+  SETS.forEach(function(z){
+    h+=resRow('set',z.name+' · '+z.sub+' <span class="ru">'+z.ru+'</span>',stats(allItems(z.subjects),st));
+    z.subjects.forEach(function(s){
+      h+=resRow('subj',s.name,stats(allItems([s]),st));
+      if(s.topics.length>1)s.topics.forEach(function(tp){h+=resRow('',tp.title,stats(topicItems(tp),st));});
+    });
+  });
+  h+='</tbody></table></div>';
+  h+='<p class="note">Błąd liczy się wtedy, gdy pierwsza odpowiedź była zła. <span class="ru">Ошибкой считается задание, где первый ответ был неверным, даже если потом исправлено.</span></p><p class="note">Zielony pasek: dobrze za pierwszym razem. Czerwony: błąd. Szary: jeszcze niesprawdzone. <span class="ru">Зелёный: верно с первого раза. Красный: ошибка. Серый: ещё не проверено.</span></p></section>';
+  return h;
+}
+function renderTabs(){
+  var r=route(),z=r.set;
+  $('sets').innerHTML=SETS.map(function(x){var q=stats(allItems(x.subjects),st);return '<a class="setb" href="#'+x.id+'-'+x.subjects[0].id+'"'+(x.id===z.id?' aria-current="true"':'')+'><b>'+x.name+'</b><span>'+x.sub+'</span>'+pill(q.pct)+'</a>';}).join('');
+  $('tabs').innerHTML=z.subjects.map(function(s){var q=stats(allItems([s]),st);return '<a class="tab" href="#'+z.id+'-'+s.id+'"'+(r.tab===s.id?' aria-current="page"':'')+'>'+(s.short||s.name)+' '+pill(q.pct)+'</a>';}).join('')+
+    '<a class="tab" href="#wyniki"'+(r.tab==='wyniki'?' aria-current="page"':'')+'>Wyniki</a>';
+}
+var ICON={star:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',bolt:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4 13.5h6L9 22l10-12h-6.5z"/></svg>'};
+function gw(n){var a=n%10,b=n%100;return n===1?'gwiazdka':((a>=2&&a<=4&&(b<12||b>14))?'gwiazdki':'gwiazdek');}
+function renderSummary(){
+  var a=stats(allItems(ALLSUBJ),st);
+  $('sum').innerHTML='<span class="chip star">'+ICON.star+'<b>'+a.firstOk+'</b> '+gw(a.firstOk)+'</span>'+
+    '<span class="chip">'+ICON.bolt+'seria <b>'+(ui.streak||0)+'</b></span>'+
+    '<span class="chip">błędy <b>'+(a.pct==null?'–':a.pct+'%')+'</b></span>'+
+    '<span class="chip">sprawdzone <b>'+a.checked+' z '+a.total+'</b></span>';
+  $('bar').innerHTML='<i class="g" style="width:'+(a.firstOk/a.total*100)+'%"></i><i class="b" style="width:'+(a.errors/a.total*100)+'%"></i>';
+}
+function renderMain(){
+  var r=route();
+  if(r.tab==='wyniki'){$('main').innerHTML=resultsHTML();}
+  else{var sub=r.set.subjects.filter(function(s){return s.id===r.tab;})[0];$('main').innerHTML=subjectHTML(sub);}
+}
+function refreshStats(){
+  renderTabs();renderSummary();
+  ALLSUBJ.forEach(function(s){s.topics.forEach(function(tp){var el=$('ts-'+tp.id);if(el)el.innerHTML=tstat(tp);});});
+}
+function rerenderItem(id){var el=$('i-'+id);if(el)el.outerHTML=itemHTML(ITEM[id]);}
+function S_(id){return st[id]||(st[id]={});}
+var JUST={};
+
+/* ----- actions ----- */
+function checkTask(tid){
+  var t=TASK[tid],did=0,partial=0,almost=0;
+  t.items.forEach(function(it){
+    if(it.kind==='open')return;var s=S_(it.id);if(s.s==='ok')return;s.msg='';
+    var r=evalItem(it,s.v);
+    if(r==='empty'){rerenderItem(it.id);return;}
+    if(r==='partial'){partial++;s.msg='Uzupełnij wszystkie pola.';rerenderItem(it.id);return;}
+    if(r==='almost'){almost++;s.msg='Prawie! Sprawdź polskie litery: ą, ę, ł, ó, ś, ż…';rerenderItem(it.id);return;}
+    did++;s.n=(s.n||0)+1;if(!s.f)s.f=r;s.s=r;ui.streak=r==='ok'?(ui.streak||0)+1:0;JUST[it.id]=r==='ok';rerenderItem(it.id);JUST={};
+  });
+  var m=$('msg-'+tid);
+  if(m)m.textContent=(did||partial||almost)?'':'Najpierw wpisz odpowiedź.';
+  save();refreshStats();
+}
+$('main').addEventListener('input',function(e){
+  var el=e.target,id=el.getAttribute('data-it');if(!id||el.tagName==='BUTTON')return;
+  var s=S_(id),i=+el.getAttribute('data-f');s.v=s.v||[];
+  var p=el.getAttribute('data-p');
+  if(p){s.v[i]=s.v[i]||{};s.v[i][p]=el.value;}else{s.v[i]=el.value;}
+  save();
+});
+$('main').addEventListener('change',function(e){
+  var el=e.target;if(el.tagName!=='SELECT')return;var id=el.getAttribute('data-it');if(!id)return;
+  var s=S_(id);s.v=s.v||[];s.v[+el.getAttribute('data-f')]=el.value;save();
+});
+$('main').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
+  var art=e.target.closest('.task');if(art){e.preventDefault();checkTask(art.id.replace('t-',''));}
+});
+$('main').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var id,s;
+  if(b.hasAttribute('data-task')){checkTask(b.getAttribute('data-task'));return;}
+  if(b.hasAttribute('data-show')){id=b.getAttribute('data-show');S_(id).shown=true;save();rerenderItem(id);return;}
+  if(b.hasAttribute('data-self')){id=b.getAttribute('data-self');s=S_(id);var r=b.getAttribute('data-r');if(!s.f)s.f=r;s.s=r;save();rerenderItem(id);refreshStats();return;}
+  if(b.hasAttribute('data-m')){id=b.getAttribute('data-it');s=S_(id);s.v=s.v||[];var arr=s.v[0]||[],k=+b.getAttribute('data-m'),at=arr.indexOf(k);if(at>=0)arr.splice(at,1);else arr.push(k);s.v[0]=arr;save();rerenderItem(id);return;}
+  if(b.hasAttribute('data-k')){id=b.getAttribute('data-it');s=S_(id);s.v=s.v||[];s.v[+b.getAttribute('data-f')]=+b.getAttribute('data-k');save();rerenderItem(id);return;}
+});
+/* ----- tools ----- */
+function applyRu(){document.body.classList.toggle('no-ru',!ui.ru);$('ruToggle').checked=!!ui.ru;}
+$('ruToggle').addEventListener('change',function(e){ui.ru=e.target.checked;applyRu();save();});
+function resetIdle(){$('resetBox').innerHTML='<button type="button" class="ghost" id="resetBtn">Zacznij od nowa</button>';}
+$('resetBox').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id==='resetBtn'){$('resetBox').innerHTML='Usunąć wszystkie odpowiedzi? <span class="ru">Удалить все ответы?</span> <button type="button" class="ghost" id="resetYes">Tak, usuń</button> <button type="button" class="ghost" id="resetNo">Nie</button>';}
+  else if(b.id==='resetYes'){st={};ui.streak=0;save();resetIdle();renderMain();refreshStats();}
+  else if(b.id==='resetNo'){resetIdle();}
+});
+window.addEventListener('hashchange',function(){var r=route();if(ui.set!==r.set.id){ui.set=r.set.id;save();}renderTabs();renderMain();window.scrollTo(0,0);});
+if(!ui.m1){Object.keys(ITEM).forEach(function(id){var it=ITEM[id],s=st[id];if(!s||s.s!=='bad'||!it.f||!it.f.some(function(f){return f.t==='num';}))return;if(evalItem(it,s.v)==='ok'){s.s='ok';s.f='ok';}});ui.m1=1;save();}
+ui.set=route().set.id;applyRu();renderTabs();renderSummary();renderMain();
+})();
+</script>
+</body>
+</html>
